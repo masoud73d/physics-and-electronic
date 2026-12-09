@@ -1642,37 +1642,46 @@ select:not([hidden]):not([aria-hidden="true"]) option{background:#fff;color:#202
                 <div id="decToolBody" class="pt-2"></div>
             `;
 
-            const toolBody = document.getElementById('decToolBody');
+            const toolBody = container.querySelector('#decToolBody');
 
-            function refreshToolBody() {
-                document.querySelectorAll('.dtool-btn').forEach((b) => {
+            // تعامل پایدار تب‌های کدخوان در WebView اندروید: واگذاری رویداد به والد
+            // تا با بازسازی محتوای داخلی، اتصال کلیک‌ها از بین نرود.
+            if (container.__decoderTabHandler) {
+                container.removeEventListener('click', container.__decoderTabHandler, true);
+            }
+            container.__decoderTabHandler = (event) => {
+                const btn = event.target.closest('button[data-dtool]');
+                if (!btn || !container.contains(btn)) return;
+                event.preventDefault();
+                event.stopPropagation();
+                activeDecoderTool = btn.dataset.dtool;
+                refreshDecoderTool();
+            };
+
+            function refreshDecoderTool() {
+                container.querySelectorAll('.dtool-btn').forEach((b) => {
                     const act = b.dataset.dtool === activeDecoderTool;
                     b.className = act
                         ? 'dtool-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#007AFF] text-white'
                         : 'dtool-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#F2F2F7] dark:bg-[#2C2C2E]';
                 });
-
-                if (activeDecoderTool === 'color') {
-                    renderColorResistorTool(toolBody);
-                } else if (activeDecoderTool === 'smd') {
-                    renderSmdTool(toolBody);
-                } else if (activeDecoderTool === 'cap') {
-                    renderCapTool(toolBody);
-                } else if (activeDecoderTool === 'ind') {
-                    renderIndTool(toolBody);
-                } else {
-                    renderDiodeTool(toolBody);
-                }
+                if (activeDecoderTool === 'color') renderColorResistorTool(toolBody);
+                else if (activeDecoderTool === 'smd') renderSmdTool(toolBody);
+                else if (activeDecoderTool === 'cap') renderCapTool(toolBody);
+                else if (activeDecoderTool === 'ind') renderIndTool(toolBody);
+                else renderDiodeTool(toolBody);
             }
+            container.__decoderTabHandler = (event) => {
+                const btn = event.target.closest('button[data-dtool]');
+                if (!btn || !container.contains(btn)) return;
+                event.preventDefault();
+                event.stopPropagation();
+                activeDecoderTool = btn.dataset.dtool;
+                refreshDecoderTool();
+            };
+            container.addEventListener('click', container.__decoderTabHandler, true);
 
-            container.querySelectorAll('.dtool-btn').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    activeDecoderTool = btn.dataset.dtool;
-                    refreshToolBody();
-                });
-            });
-
-            refreshToolBody();
+            refreshDecoderTool();
         }
 
         function renderColorResistorTool(host) {
