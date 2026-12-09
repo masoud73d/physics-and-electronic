@@ -1,9 +1,8 @@
-```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>لابراتوار جامع فیزیک و الکترونیک</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -107,6 +106,8 @@
             stroke-dasharray: 6 6;
             animation: dashFlow 1.6s linear infinite;
         }
+        #categoryMenuPanel, #hubCategoryMenuPanel { overscroll-behavior: contain; }
+        #categoryMenuToggle:focus-visible, #hubCategoryMenuToggle:focus-visible { outline: 2px solid #007AFF; outline-offset: 2px; }
     </style>
 </head>
 <body class="bg-[#F2F2F7] text-[#1C1C1E] dark:bg-[#0A0A0C] dark:text-[#F2F2F7] min-h-screen flex flex-col antialiased">
@@ -164,35 +165,20 @@
                 </div>
 
                 <div class="relative sm:col-span-5">
-                    <select
-                        id="masterCategorySelect"
-                        aria-label="منوی کشویی دسته‌بندی کل آزمایشگاه"
-                        class="w-full appearance-none pr-3.5 pl-9 py-2 text-xs sm:text-sm font-bold rounded-2xl bg-black/5 dark:bg-white/10 border border-transparent focus:border-[#007AFF] focus:bg-white dark:focus:bg-[#2C2C2E] outline-none cursor-pointer transition-all"
-                    >
-                        <option value="home">🏠 صفحه اصلی (هاب‌های سه‌گانه)</option>
-                        <optgroup label="۱. الکترونیک و مدارات">
-                            <option value="elec:all">⚡ هاب الکترونیک و مدارات</option>
-                            <option value="elec:el-calc">🧮 محاسبه‌گرهای دوطرفه مدار و توان</option>
-                            <option value="elec:el-decode">🎨 کدخوان بصری و معکوس قطعات</option>
-                            <option value="elec:el-sim">🧪 شبیه‌ساز تعاملی مدار و نقشه مدار</option>
-                            <option value="elec:el-parts">📚 مرجع قطعات و نمادهای الکترونیکی</option>
-                        </optgroup>
-                        <optgroup label="۲. فیزیک و مکانیک">
-                            <option value="phys:all">⚛️ هاب فیزیک و مکانیک</option>
-                            <option value="phys:ph-kin">🚀 سینماتیک و حرکت</option>
-                            <option value="phys:ph-dyn">🏋️ دینامیک، کار و انرژی</option>
-                            <option value="phys:ph-fluid">🌊 مکانیک سیالات</option>
-                            <option value="phys:ph-thermo">🔥 ترمودینامیک و انتقال حرارت</option>
-                            <option value="phys:ph-wave">〰️ امواج، صوت و اپتیک</option>
-                            <option value="phys:ph-emmod">🧲 الکترومغناطیس و فیزیک مدرن</option>
-                        </optgroup>
-                        <optgroup label="۳. تبدیل واحدها">
-                            <option value="units:all">🔄 هاب تبدیل واحدها (۲۰ کمیت)</option>
-                        </optgroup>
+                    <button id="categoryMenuToggle" type="button" aria-expanded="false" aria-controls="categoryMenuPanel" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10 hover:border-[#007AFF]/50 text-xs sm:text-sm font-bold outline-none transition-all">
+                        <span class="flex items-center gap-2 min-w-0"><span class="text-base">🧭</span><span id="categoryMenuLabel" class="truncate">انتخاب بخش و دسته‌بندی</span></span>
+                        <svg class="w-4 h-4 text-[#8E8E93] shrink-0 transition-transform" id="categoryMenuChevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
+                    </button>
+                    <div id="categoryMenuPanel" class="hidden absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl bg-white/95 dark:bg-[#242426]/95 ios-glass border border-black/10 dark:border-white/10 shadow-2xl p-2 max-h-[70vh] overflow-y-auto">
+                        <button type="button" data-menu-home class="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-extrabold text-right hover:bg-[#007AFF]/10 transition-colors"><span>🏠</span><span>صفحه اصلی آزمایشگاه</span></button>
+                        <div id="categoryMenuGroups" class="space-y-2 mt-1"></div>
+                    </div>
+                    <select id="masterCategorySelect" class="hidden" aria-hidden="true" tabindex="-1">
+                        <option value="home">صفحه اصلی</option>
+                        <option value="elec:all">هاب الکترونیک</option><option value="elec:el-calc">محاسبه‌گرها</option><option value="elec:el-decode">کدخوان قطعات</option><option value="elec:el-sim">شبیه‌ساز مدار</option><option value="elec:el-parts">مرجع قطعات</option>
+                        <option value="phys:all">هاب فیزیک</option><option value="phys:ph-kin">سینماتیک</option><option value="phys:ph-dyn">دینامیک</option><option value="phys:ph-fluid">سیالات</option><option value="phys:ph-thermo">ترمودینامیک</option><option value="phys:ph-wave">امواج و اپتیک</option><option value="phys:ph-emmod">الکترومغناطیس</option>
+                        <option value="units:all">تبدیل واحدها</option>
                     </select>
-                    <svg class="w-4 h-4 text-[#8E8E93] absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                    </svg>
                 </div>
             </div>
         </div>
@@ -351,9 +337,13 @@
                     </div>
 
                     <!-- منوی کشویی دسته‌بندی داخل هاب -->
-                    <div class="w-full sm:w-72">
-                        <label for="hubCategoryDropdown" class="sr-only">انتخاب دسته‌بندی در هاب فعال</label>
-                        <select id="hubCategoryDropdown" class="w-full px-3.5 py-2 rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] border border-black/10 dark:border-white/10 text-xs font-extrabold outline-none focus:border-[#007AFF] cursor-pointer"></select>
+                    <div class="relative w-full sm:w-72">
+                        <label for="hubCategoryMenuToggle" class="sr-only">انتخاب دسته‌بندی در هاب فعال</label>
+                        <button id="hubCategoryMenuToggle" type="button" aria-expanded="false" aria-controls="hubCategoryMenuPanel" class="w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#F2F2F7] dark:bg-[#2C2C2E] border border-black/10 dark:border-white/10 text-xs font-extrabold hover:border-[#007AFF]/50 transition-all">
+                            <span id="hubCategoryMenuLabel" class="truncate">انتخاب دسته</span><span class="text-[#8E8E93]">⌄</span>
+                        </button>
+                        <div id="hubCategoryMenuPanel" class="hidden absolute top-full inset-x-0 mt-1.5 z-40 rounded-xl bg-white/95 dark:bg-[#242426]/95 ios-glass border border-black/10 dark:border-white/10 shadow-xl p-1.5 max-h-64 overflow-y-auto"></div>
+                        <select id="hubCategoryDropdown" class="hidden" aria-hidden="true" tabindex="-1"></select>
                     </div>
                 </div>
 
@@ -1279,7 +1269,7 @@
             volume: { name: 'حجم', units: { m3: ['متر مکعب (m³)', 1], L: ['لیتر (L)', 0.001], mL: ['میلی‌لیتر (mL)', 1e-6], gal: ['گالن (gal)', 0.00378541] } },
             density: { name: 'چگالی', units: { kgm3: ['kg/m³', 1], gcm3: ['g/cm³', 1000] } },
             charge: { name: 'بار الکتریکی', units: { C: ['کولن (C)', 1], mC: ['میلی‌کولن (mC)', 1e-3], uC: ['میکروکولن (µC)', 1e-6], nC: ['نانوکولن (nC)', 1e-9] } },
-            current: { name: 'جریان الکتریکی', units: { A: ['آمپر (A)', 1], mA: ['میلی‌آمیر (mA)', 1e-3], uA: ['میکروآمپر (µA)', 1e-6] } },
+            current: { name: 'جریان الکتریکی', units: { A: ['آمپر (A)', 1], mA: ['میلی‌آمپر (mA)', 1e-3], uA: ['میکروآمپر (µA)', 1e-6] } },
             voltage: { name: 'ولتاژ', units: { V: ['ولت (V)', 1], mV: ['میلی‌ولت (mV)', 1e-3], kV: ['کیلوولت (kV)', 1000] } },
             resistance: { name: 'مقاومت الکتریکی', units: { Ohm: ['اهم (Ω)', 1], mOhm: ['میلی‌اهم (mΩ)', 1e-3], kOhm: ['کیلواهم (kΩ)', 1000], MOhm: ['مگااهم (MΩ)', 1e6] } },
             capacitance: { name: 'ظرفیت خازنی', units: { F: ['فاراد (F)', 1], mF: ['میلی‌فاراد (mF)', 1e-3], uF: ['میکروفاراد (µF)', 1e-6], nF: ['نانوفاراد (nF)', 1e-9], pF: ['پیکوفاراد (pF)', 1e-12] } },
@@ -1374,8 +1364,9 @@
                     const raw = document.getElementById(`fin_${v.id}`)?.value.trim() ?? '';
                     if (raw === '') blanks.push(v);
                     else {
-                        const parsed = parseFloat(raw);
-                        if (!Number.isNaN(parsed)) known[v.id] = toSI(v, parsed);
+                        const parsed = Number(raw);
+                        const converted = toSI(v, parsed);
+                        if (Number.isFinite(parsed) && Number.isFinite(converted)) known[v.id] = converted;
                         else blanks.push(v);
                     }
                 });
@@ -1400,12 +1391,16 @@
                     out = { err: 'خطا در محاسبه فرمول' };
                 }
 
-                if (!out || out.err || out[target.id] === undefined || Number.isNaN(out[target.id])) {
+                if (!out || out.err || out[target.id] === undefined || typeof out[target.id] !== 'number' || !Number.isFinite(out[target.id])) {
                     panel.innerHTML = `<div class="p-3.5 rounded-2xl bg-[#FF3B30]/12 border border-[#FF3B30]/30 text-xs font-bold text-[#FF3B30] text-center">${(out && out.err) || 'مقادیر واردشده نامعتبر است.'}</div>`;
                     return;
                 }
 
                 const conv = fromSI(target, out[target.id]);
+                if (!Number.isFinite(conv.val)) {
+                    panel.innerHTML = `<div class="p-3.5 rounded-2xl bg-[#FF3B30]/12 border border-[#FF3B30]/30 text-xs font-bold text-[#FF3B30] text-center">نتیجهٔ محاسبه خارج از محدودهٔ معتبر است؛ مقادیر ورودی را بررسی کنید.</div>`;
+                    return;
+                }
                 const finalText = `${fmtNum(conv.val)} ${conv.unit}`;
 
                 document.getElementById(`fbox_${target.id}`)?.classList.add('ios-solved-field');
@@ -2462,8 +2457,40 @@
             units: { title: '🔄 هاب تبدیل واحدها', badgeCls: 'bg-[#FF9500]/15 text-[#C93400] dark:text-[#FF9F0A]' }
         };
 
+        function renderCategoryMenu() {
+            const groups = document.getElementById('categoryMenuGroups');
+            if (!groups) return;
+            const colors = { elec: 'text-[#007AFF] dark:text-[#409CFF]', phys: 'text-[#248A3D] dark:text-[#30D158]', units: 'text-[#C93400] dark:text-[#FF9F0A]' };
+            groups.innerHTML = Object.entries(HUB_CATEGORIES).map(([hub, cats]) => {
+                const meta = HUB_META[hub];
+                return `
+                    <section class="pt-2 border-t border-black/5 dark:border-white/10">
+                        <button type="button" data-menu-hub="${hub}" class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-right text-xs font-black hover:bg-black/5 dark:hover:bg-white/5 ${colors[hub] || ''}">
+                            <span>${meta.title}</span><span class="mr-auto text-[10px] text-[#8E8E93]">${cats.length} دسته</span>
+                        </button>
+                        <div class="grid grid-cols-1 gap-0.5 pr-2">
+                            ${cats.map(c => `<button type="button" data-menu-hub="${hub}" data-menu-cat="${c.id}" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-right text-[11px] font-semibold text-[#48484A] dark:text-[#D1D1D6] hover:bg-[#007AFF]/10 transition-colors"><span>${c.icon}</span><span class="min-w-0 truncate">${c.title}</span><span class="mr-auto text-[10px] text-[#8E8E93]">${FORMULAS.filter(f => f.cat === c.id).length || (c.id === 'el-sim' ? 4 : c.id === 'el-decode' ? 5 : c.id === 'el-parts' ? PARTS_LIST.length : '')}</span></button>`).join('')}
+                        </div>
+                    </section>`;
+            }).join('');
+        }
+
+        function setCategoryMenuOpen(open, which = 'main') {
+            const panel = document.getElementById(which === 'main' ? 'categoryMenuPanel' : 'hubCategoryMenuPanel');
+            const toggle = document.getElementById(which === 'main' ? 'categoryMenuToggle' : 'hubCategoryMenuToggle');
+            if (!panel || !toggle) return;
+            panel.classList.toggle('hidden', !open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            const chevron = document.getElementById('categoryMenuChevron');
+            if (which === 'main' && chevron) chevron.classList.toggle('rotate-180', open);
+        }
+
         function renderActiveWorkspace() {
             const panel = document.getElementById('workspace-panel');
+            if (APP_STATE.cat !== 'el-sim' && window.__simLoopId) {
+                clearInterval(window.__simLoopId);
+                window.__simLoopId = null;
+            }
             if (!panel) return;
 
             if (!APP_STATE.hub || !APP_STATE.cat) {
@@ -2487,6 +2514,8 @@
             if (noRes) noRes.classList.add('hidden');
 
             if (APP_STATE.view === 'home' || !APP_STATE.hub) {
+                const menuLabel = document.getElementById('categoryMenuLabel');
+                if (menuLabel) menuLabel.textContent = 'انتخاب بخش و دسته‌بندی';
                 if (viewHome) viewHome.classList.remove('hidden');
                 if (viewHub) viewHub.classList.add('hidden');
                 const mSel = document.getElementById('masterCategorySelect');
@@ -2523,11 +2552,20 @@
 
             // پر کردن منوی کشویی دسته‌های هاب فعال
             const hubDd = document.getElementById('hubCategoryDropdown');
+            const hubMenu = document.getElementById('hubCategoryMenuPanel');
+            const hubMenuLabel = document.getElementById('hubCategoryMenuLabel');
             if (hubDd) {
-                hubDd.innerHTML = [
-                    `<option value="">-- انتخاب دسته‌بندی (${hMeta.title}) --</option>`,
-                    ...cats.map((c) => `<option value="${c.id}" ${APP_STATE.cat === c.id ? 'selected' : ''}>${c.icon} ${c.title}</option>`)
-                ].join('');
+                hubDd.innerHTML = `<option value="">همه دسته‌ها</option>` + cats.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+                hubDd.value = APP_STATE.cat || '';
+            }
+            if (hubMenuLabel) hubMenuLabel.textContent = activeCatObj ? `${activeCatObj.icon} ${activeCatObj.title}` : 'همه دسته‌های این هاب';
+            if (hubMenu) {
+                hubMenu.innerHTML = `<button type="button" data-hub-menu-cat="" class="w-full text-right px-3 py-2 rounded-lg text-xs font-bold hover:bg-[#007AFF]/10">${hMeta.title} · همه دسته‌ها</button>` +
+                    cats.map(c => `<button type="button" data-hub-menu-cat="${c.id}" class="w-full flex items-center gap-2 text-right px-3 py-2 rounded-lg text-xs font-bold hover:bg-[#007AFF]/10 ${APP_STATE.cat === c.id ? 'bg-[#007AFF]/10 text-[#007AFF] dark:text-[#409CFF]' : ''}"><span>${c.icon}</span><span>${c.title}</span><span class="mr-auto text-[10px] text-[#8E8E93]">${FORMULAS.filter(f => f.cat === c.id).length || (c.id === 'el-sim' ? 4 : c.id === 'el-decode' ? 5 : c.id === 'el-parts' ? PARTS_LIST.length : '')}</span></button>`).join('');
+                hubMenu.querySelectorAll('[data-hub-menu-cat]').forEach(btn => btn.addEventListener('click', () => {
+                    setCategoryMenuOpen(false, 'hub');
+                    selectCategory(APP_STATE.hub, btn.dataset.hubMenuCat || null, true);
+                }));
             }
 
             // همگام‌سازی منوی کشویی هدر
@@ -2535,6 +2573,8 @@
             if (masterDd) {
                 masterDd.value = APP_STATE.cat ? `${APP_STATE.hub}:${APP_STATE.cat}` : `${APP_STATE.hub}:all`;
             }
+            const mainMenuLabel = document.getElementById('categoryMenuLabel');
+            if (mainMenuLabel) mainMenuLabel.textContent = APP_STATE.cat ? `${hMeta.title} · ${activeCatObj?.title || ''}` : hMeta.title;
 
             // نوار دسترسی سریع به ابزارها
             const quickBar = document.getElementById('quickToolsBar');
@@ -2696,48 +2736,41 @@
         window.addEventListener('popstate', (event) => {
             isApplyingHistoryStep = true;
             try {
-                const st = event.state;
-
-                // اگر کاربر روی گارد خروج در صفحه اصلی دکمه بک را بزند، یک مرحله به عقب می‌رویم تا خارج شود
+                const st = event.state || null;
+                if (isFormulaModalOpen) {
+                    hideFormulaModalVisual();
+                    if (currentNavFrame().stage === 'modal' && navStack.length > 1) navStack.pop();
+                    syncUiFromNavFrame(currentNavFrame());
+                    return;
+                }
                 if (st && st.labExitGuard) {
                     if (exitGuardArmed) {
                         exitGuardArmed = false;
-                        try { history.back(); } catch (_) {}
+                        history.back();
                         return;
                     }
-                }
-
-                // اگر مودال باز است، فقط مودال بسته می‌شود و در همان دسته می‌ماند
-                if (isFormulaModalOpen) {
-                    hideFormulaModalVisual();
-                    if (navStack.length > 1 && currentNavFrame().stage === 'modal') {
-                        navStack.pop();
-                    }
-                    syncUiFromNavFrame(currentNavFrame());
+                    exitGuardArmed = true;
+                    notifyToast('برای خروج، یک بار دیگر دکمه بازگشت را بزنید');
+                    history.pushState({ labExitGuard: true }, '', '#home');
                     return;
                 }
-
-                if (st && typeof st.labStackLen === 'number' && st.labStackLen >= 1) {
-                    while (navStack.length > st.labStackLen) {
-                        navStack.pop();
-                    }
-                    if (st.frame) {
-                        navStack[navStack.length - 1] = st.frame;
-                    }
-                    syncUiFromNavFrame(currentNavFrame());
+                if (st && Number.isInteger(st.labStackLen) && st.labStackLen >= 1 && st.frame) {
+                    navStack.length = Math.min(navStack.length, st.labStackLen);
+                    navStack[navStack.length - 1] = st.frame;
+                    exitGuardArmed = false;
+                    syncUiFromNavFrame(st.frame);
                     return;
                 }
-
-                // اگر پشته داخلی بیش از یک مرحله داشت، دقیقاً یک مرحله برمی‌گردیم
                 if (navStack.length > 1) {
                     navStack.pop();
-                    const targetFrame = currentNavFrame();
-                    try {
-                        history.pushState({ labStackLen: navStack.length, frame: targetFrame }, '', '#step');
-                    } catch (_) {}
-                    syncUiFromNavFrame(targetFrame);
+                    const target = currentNavFrame();
+                    syncUiFromNavFrame(target);
+                    history.replaceState({ labStackLen: navStack.length, frame: target }, '', '#step');
                 } else {
                     syncUiFromNavFrame({ stage: 'home', hub: null, cat: null, formulaId: null });
+                    exitGuardArmed = true;
+                    notifyToast('برای خروج، یک بار دیگر دکمه بازگشت را بزنید');
+                    history.pushState({ labExitGuard: true }, '', '#home');
                 }
             } finally {
                 isApplyingHistoryStep = false;
@@ -2754,6 +2787,19 @@
             try {
                 history.replaceState({ labStackLen: 1, frame: currentNavFrame() }, '', '#home');
             } catch (_) {}
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const mainOpen = !document.getElementById('categoryMenuPanel')?.classList.contains('hidden');
+                    const hubOpen = !document.getElementById('hubCategoryMenuPanel')?.classList.contains('hidden');
+                    if (mainOpen || hubOpen) { setCategoryMenuOpen(false, mainOpen ? 'main' : 'hub'); return; }
+                    if (isFormulaModalOpen) { closeFormulaModal(); return; }
+                    if (e.target === document.body || e.target === document.documentElement) stepBackOneStage();
+                }
+                if ((e.key === 'Backspace' || e.key === 'BrowserBack') && !['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName) && !e.target?.isContentEditable) {
+                    e.preventDefault(); stepBackOneStage();
+                }
+            });
 
             document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
                 rootEl.classList.toggle('dark');
@@ -2784,10 +2830,31 @@
                 });
             });
 
+            renderCategoryMenu();
+            document.getElementById('categoryMenuToggle')?.addEventListener('click', () => {
+                const panel = document.getElementById('categoryMenuPanel');
+                setCategoryMenuOpen(panel?.classList.contains('hidden'), 'main');
+            });
+            document.getElementById('hubCategoryMenuToggle')?.addEventListener('click', () => {
+                const panel = document.getElementById('hubCategoryMenuPanel');
+                setCategoryMenuOpen(panel?.classList.contains('hidden'), 'hub');
+            });
+            document.getElementById('categoryMenuPanel')?.addEventListener('click', (e) => {
+                const homeBtn = e.target.closest('[data-menu-home]');
+                const itemBtn = e.target.closest('[data-menu-hub]');
+                if (homeBtn) { setCategoryMenuOpen(false); goHomeView(true); return; }
+                if (itemBtn) {
+                    setCategoryMenuOpen(false);
+                    const hub = itemBtn.dataset.menuHub, cat = itemBtn.dataset.menuCat;
+                    if (cat) selectCategory(hub, cat, true); else openHubView(hub, true);
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#categoryMenuToggle, #categoryMenuPanel')) setCategoryMenuOpen(false, 'main');
+                if (!e.target.closest('#hubCategoryMenuToggle, #hubCategoryMenuPanel')) setCategoryMenuOpen(false, 'hub');
+            });
             document.getElementById('hubCategoryDropdown')?.addEventListener('change', (e) => {
-                if (!APP_STATE.hub) return;
-                const val = e.target.value;
-                selectCategory(APP_STATE.hub, val || null, true);
+                if (APP_STATE.hub) selectCategory(APP_STATE.hub, e.target.value || null, true);
             });
 
             document.getElementById('masterCategorySelect')?.addEventListener('change', (e) => {
@@ -2809,6 +2876,10 @@
             });
 
             renderHubView();
+        }
+
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+            window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}), { once: true });
         }
 
         if (document.readyState === 'loading') {
