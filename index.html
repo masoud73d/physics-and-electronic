@@ -1626,7 +1626,6 @@ select:not([hidden]):not([aria-hidden="true"]) option{background:#fff;color:#202
 
         function renderDecoderCategory(container) {
             container.innerHTML = `
-                ${renderPhysicsLearning(catId)}
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/10 dark:border-white/10">
                     <div>
                         <h3 class="text-base sm:text-lg font-black">کدخوان بصری و معکوس قطعات الکترونیکی</h3>
@@ -2652,6 +2651,7 @@ select:not([hidden]):not([aria-hidden="true"]) option{background:#fff;color:#202
             const list = FORMULAS.filter((f) => f.cat === catId);
 
             container.innerHTML = `
+                ${renderPhysicsLearning(catId)}
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/10 dark:border-white/10">
                     <div>
                         <h3 class="text-base sm:text-lg font-black">${catMeta ? `${catMeta.icon} ${catMeta.title}` : 'محاسبه‌گرها'}</h3>
