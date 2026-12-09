@@ -6,6 +6,16 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(LOCAL_ASSETS);
+    const firstVisitAssets = [
+      'https://cdn.tailwindcss.com',
+      'https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap'
+    ];
+    await Promise.all(firstVisitAssets.map(async url => {
+      try {
+        const response = await fetch(url, { mode: 'no-cors' });
+        if (response && (response.ok || response.type === 'opaque')) await cache.put(url, response);
+      } catch (_) {}
+    }));
     await self.skipWaiting();
   })());
 });
