@@ -2697,9 +2697,9 @@
         function runGlobalSearch(rawQuery) {
             const normalize = value => String(value || '').toLowerCase()
                 .replace(/[ي]/g, 'ی').replace(/[ك]/g, 'ک')
-                .replace(/[\\u200c\\s]+/g, ' ').trim();
+                .replace(/[\u200c\s]+/g, ' ').trim();
             const q = normalize(rawQuery);
-            const compactQ = q.replace(/\\s/g, '');
+            const compactQ = q.replace(/\s/g, '');
             const clearBtn = document.getElementById('clearSearchBtn');
             if (clearBtn) clearBtn.classList.toggle('hidden', !q);
 
@@ -2708,7 +2708,7 @@
                 return;
             }
 
-            const has = value => normalize(value).replace(/\\s/g, '').includes(compactQ);
+            const has = value => normalize(value).replace(/\s/g, '').includes(compactQ);
             const fHit = FORMULAS.find(f => has(`${f.title} ${f.desc} ${f.eq}`));
             if (fHit) {
                 const hubKey = fHit.cat.startsWith('el-') ? 'elec' : 'phys';
