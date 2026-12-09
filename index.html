@@ -2596,6 +2596,8 @@
             if (cardsWrap) {
                 cardsWrap.innerHTML = cats.map((c) => {
                     const selected = APP_STATE.cat === c.id;
+                    const formulaCount = FORMULAS.filter(f => f.cat === c.id).length;
+                    const itemCountLabel = formulaCount ? `${formulaCount} فرمول` : c.id === 'el-sim' ? '۴ مدار آموزشی' : c.id === 'el-decode' ? '۵ ابزار کدخوان' : c.id === 'el-parts' ? `${PARTS_LIST.length} قطعه` : 'ابزار تخصصی';
                     return `
                         <button type="button" data-cat-card="${c.id}" class="catcard-btn text-right rounded-3xl p-4 border transition-all active:scale-[0.985] flex flex-col justify-between ${selected ? 'bg-[#007AFF]/10 border-[#007AFF] shadow-md' : 'bg-[#F2F2F7] dark:bg-white/[0.04] border-black/10 dark:border-white/10 hover:border-[#007AFF]/60'}">
                             <div>
@@ -2605,6 +2607,7 @@
                                 </div>
                                 <h3 class="text-sm font-black">${c.title}</h3>
                                 <p class="text-xs text-[#636366] dark:text-[#AEAEB2] mt-1 leading-relaxed">${c.desc}</p>
+                                <span class="inline-flex mt-2 px-2 py-1 rounded-full bg-white/80 dark:bg-white/[0.06] text-[10px] font-bold text-[#8E8E93]">${itemCountLabel}</span>
                             </div>
                             <div class="mt-3 pt-2 border-t border-black/5 dark:border-white/10 text-xs font-extrabold text-[#007AFF] dark:text-[#409CFF]">
                                 ورود به این دسته ←
@@ -2741,6 +2744,10 @@
                     hideFormulaModalVisual();
                     if (currentNavFrame().stage === 'modal' && navStack.length > 1) navStack.pop();
                     syncUiFromNavFrame(currentNavFrame());
+                    return;
+                }
+                if (exitGuardArmed) {
+                    exitGuardArmed = false;
                     return;
                 }
                 if (st && st.labExitGuard) {
