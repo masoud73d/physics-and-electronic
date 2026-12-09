@@ -2695,7 +2695,11 @@
            ۱۰. جستجوی زنده، تاریخچه مرورگر مرحله‌به‌مرحله و راه‌اندازی مطمئن
            ===================================================================== */
         function runGlobalSearch(rawQuery) {
-            const q = (rawQuery || '').trim().toLowerCase();
+            const normalize = value => String(value || '').toLowerCase()
+                .replace(/[ي]/g, 'ی').replace(/[ك]/g, 'ک')
+                .replace(/[\\u200c\\s]+/g, ' ').trim();
+            const q = normalize(rawQuery);
+            const compactQ = q.replace(/\\s/g, '');
             const clearBtn = document.getElementById('clearSearchBtn');
             if (clearBtn) clearBtn.classList.toggle('hidden', !q);
 
@@ -2704,30 +2708,42 @@
                 return;
             }
 
-            const fHit = FORMULAS.find((f) => `${f.title} ${f.desc} ${f.eq}`.toLowerCase().includes(q));
+            const has = value => normalize(value).replace(/\\s/g, '').includes(compactQ);
+            const fHit = FORMULAS.find(f => has(`${f.title} ${f.desc} ${f.eq}`));
             if (fHit) {
                 const hubKey = fHit.cat.startsWith('el-') ? 'elec' : 'phys';
                 selectCategory(hubKey, fHit.cat, true);
                 return;
             }
 
-            if (PARTS_LIST.some((p) => `${p.fa} ${p.en} ${p.sym} ${p.types} ${p.app}`.toLowerCase().includes(q))) {
+            if (PARTS_LIST.some(p => has(`${p.fa} ${p.en} ${p.sym} ${p.types} ${p.app}`))) {
                 selectCategory('elec', 'el-parts', true);
                 return;
             }
 
-            if ('مقاومت رنگی رنگ smd eia خازن سلف دیود زنر'.includes(q)) {
+            const decoderTerms = ['مقاومت رنگی','مقاومت رنگ','کدخوان','smd','eia','خازن','سلف','دیود','زنر'];
+            if (q.length >= 2 && decoderTerms.some(term => has(term) || normalize(term).includes(compactQ))) {
                 selectCategory('elec', 'el-decode', true);
                 return;
             }
 
-            if ('مدار شبیه ساز نقشه کلید led شارژ دشارژ rc'.includes(q)) {
+            const simulatorTerms = ['شبیه ساز','مدار','نقشه مدار','کلید','led','شارژ','دشارژ','rc'];
+            if (q.length >= 2 && simulatorTerms.some(term => has(term) || normalize(term).includes(compactQ))) {
                 selectCategory('elec', 'el-sim', true);
                 return;
             }
 
-            if (Object.values(QUANTITIES_20).some((item) => item.name.toLowerCase().includes(q)) || 'واحد تبدیل کمیت'.includes(q)) {
+            if (Object.values(QUANTITIES_20).some(item => has(item.name)) ||
+                ['واحد','تبدیل واحد','کمیت','مبدل'].some(term => has(term) || normalize(term).includes(compactQ))) {
                 selectCategory('units', 'u-all', true);
+                return;
+            }
+
+            const categoryHit = Object.entries(HUB_CATEGORIES)
+                .flatMap(([hub, cats]) => cats.map(c => ({ hub, c })))
+                .find(({c}) => has(`${c.title} ${c.desc}`));
+            if (categoryHit) {
+                selectCategory(categoryHit.hub, categoryHit.c.id, true);
                 return;
             }
 
