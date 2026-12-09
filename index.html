@@ -176,7 +176,7 @@
                     <select id="masterCategorySelect" class="hidden" aria-hidden="true" tabindex="-1">
                         <option value="home">صفحه اصلی</option>
                         <option value="elec:all">هاب الکترونیک</option><option value="elec:el-calc">محاسبه‌گرها</option><option value="elec:el-decode">کدخوان قطعات</option><option value="elec:el-sim">شبیه‌ساز مدار</option><option value="elec:el-parts">مرجع قطعات</option>
-                        <option value="phys:all">هاب فیزیک</option><option value="phys:ph-kin">سینماتیک</option><option value="phys:ph-dyn">دینامیک</option><option value="phys:ph-fluid">سیالات</option><option value="phys:ph-thermo">ترمودینامیک</option><option value="phys:ph-wave">امواج و اپتیک</option><option value="phys:ph-emmod">الکترومغناطیس</option>
+                        <option value="phys:all">هاب فیزیک</option><option value="phys:ph-kin">سینماتیک</option><option value="phys:ph-dyn">دینامیک</option><option value="phys:ph-fluid">سیالات</option><option value="phys:ph-thermo">ترمودینامیک</option><option value="phys:ph-wave">امواج و اپتیک</option><option value="phys:ph-machines">ماشین‌های ساده</option><option value="phys:ph-emmod">الکترومغناطیس</option>
                         <option value="units:all">تبدیل واحدها</option>
                     </select>
                 </div>
@@ -245,7 +245,7 @@
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#34C759]/12 text-[#248A3D] dark:text-[#30D158]">۲ • فیزیک و مکانیک</span>
-                            <span class="text-xs font-mono font-bold text-[#8E8E93] ltr-num">6 Categories</span>
+                            <span class="text-xs font-mono font-bold text-[#8E8E93] ltr-num">7 Categories</span>
                         </div>
                         <div class="flex items-center justify-between gap-3 mb-3">
                             <div>
@@ -596,6 +596,7 @@
                 { id: 'ph-fluid', title: 'مکانیک سیالات', icon: '🌊', desc: 'چگالی ρ=m/V، فشار P=F/A، فشار هیدرواستاتیک P=ρgh، شناوری ارشمیدس Fb=ρVg، معادله پیوستگی A1v1=A2v2 و اصل برنولی P+½ρv²=ثابت' },
                 { id: 'ph-thermo', title: 'ترمودینامیک و انتقال حرارت', icon: '🔥', desc: 'گرمای ویژه Q=mcΔT، گرمای نهان Q=mL، گاز ایده‌آل PV=nRT، قانون اول ترمودینامیک ΔU=Q-W، بازده کارنو η=1-Tc/Th و رسانش فوریه Q/t=kAΔT/L' },
                 { id: 'ph-wave', title: 'امواج، صوت و اپتیک', icon: '〰️', desc: 'رابطه موج v=λf، دوره تناوب T=1/f، تراز شدت صوت β=10 log10(I/I0)، قانون اسنل n1 sinθ1=n2 sinθ2، عدسی و آینه 1/f=1/do+1/di و بزرگنمایی m=-di/do' },
+                { id: 'ph-machines', title: 'ماشین‌های ساده و کاربردهای مهندسی', icon: '⚙️', desc: 'اهرم، قرقره، سطح شیب‌دار، چرخ و محور، پیچ و گوه؛ مزیت مکانیکی، تعادل گشتاور، نیروی لازم و بازده ماشین‌ها' },
                 { id: 'ph-emmod', title: 'الکترومغناطیس و فیزیک مدرن', icon: '🧲', desc: 'قانون کولن F=ke|q1q2|/r²، میدان الکتریکی E=F/q، نیروی لورنتس F=qvB sinθ، قانون فارادی ε=-NΔΦ/Δt، انرژی فوتون E=hc/λ و هم‌ارزی جرم و انرژی E=mc²' }
             ],
             units: [
@@ -1240,7 +1241,77 @@
                     if (k.E === undefined) return { E: k.m * C_LIGHT * C_LIGHT, expr: 'E = m · c²' };
                     if (k.m === undefined) return { m: k.E / (C_LIGHT * C_LIGHT), expr: 'm = E / c²' };
                 }
-            }
+            },
+
+            // --- ماشین‌های ساده و تکمیل دینامیک ---
+            {
+                id: 'p_friction', cat: 'ph-dyn', icon: '🧱', title: 'نیروی اصطکاک جنبشی (f = μ · N)',
+                desc: 'نیروی مقاوم لغزش از ضریب اصطکاک و نیروی عمودی سطح به‌دست می‌آید.',
+                eq: 'f_k = μ_k · N',
+                vars: [{ id: 'f', label: 'نیروی اصطکاک (f)', u: 'force', ex: '' }, { id: 'mu', label: 'ضریب اصطکاک (μ)', u: 'num', ex: 0.3 }, { id: 'N', label: 'نیروی عمودی سطح (N)', u: 'force', ex: 100 }],
+                solve: (k) => {
+                    if (k.f === undefined) return { f: k.mu * k.N, expr: 'f_k = μ_k · N' };
+                    if (k.mu === undefined) return { mu: k.f / k.N, expr: 'μ_k = f_k / N' };
+                    if (k.N === undefined) return { N: k.f / k.mu, expr: 'N = f_k / μ_k' };
+                }
+            },
+            {
+                id: 'p_spring', cat: 'ph-dyn', icon: '🌀', title: 'قانون هوک و نیروی فنر (F = k · x)',
+                desc: 'اندازه نیروی بازگرداننده فنر با ثابت فنر و مقدار تغییر طول متناسب است.',
+                eq: 'F = k · x',
+                vars: [{ id: 'F', label: 'اندازه نیرو (F)', u: 'force', ex: '' }, { id: 'k', label: 'ثابت فنر (k) [N/m]', u: 'num', ex: 200 }, { id: 'x', label: 'تغییر طول (x)', u: 'len', ex: 0.05 }],
+                solve: (k) => {
+                    if (k.F === undefined) return { F: k.k * k.x, expr: 'F = k · x' };
+                    if (k.k === undefined) return { k: k.F / k.x, expr: 'k = F / x' };
+                    if (k.x === undefined) return { x: k.F / k.k, expr: 'x = F / k' };
+                }
+            },
+            {
+                id: 'p_lever', cat: 'ph-machines', icon: '⚖️', title: 'تعادل اهرم (F₁ · d₁ = F₂ · d₂)',
+                desc: 'در اهرم ایده‌آل، گشتاور دو طرف تکیه‌گاه در حالت تعادل برابر است.',
+                eq: 'F₁ · d₁ = F₂ · d₂',
+                vars: [{ id: 'F1', label: 'نیروی سمت اول (F₁)', u: 'force', ex: 100 }, { id: 'd1', label: 'بازوی اول (d₁)', u: 'len', ex: 0.4 }, { id: 'F2', label: 'نیروی سمت دوم (F₂)', u: 'force', ex: '' }, { id: 'd2', label: 'بازوی دوم (d₂)', u: 'len', ex: 0.2 }],
+                solve: (k) => {
+                    if (k.F2 === undefined) return { F2: (k.F1 * k.d1) / k.d2, expr: 'F₂ = F₁d₁ / d₂' };
+                    if (k.F1 === undefined) return { F1: (k.F2 * k.d2) / k.d1, expr: 'F₁ = F₂d₂ / d₁' };
+                    if (k.d2 === undefined) return { d2: (k.F1 * k.d1) / k.F2, expr: 'd₂ = F₁d₁ / F₂' };
+                    if (k.d1 === undefined) return { d1: (k.F2 * k.d2) / k.F1, expr: 'd₁ = F₂d₂ / F₁' };
+                }
+            },
+            {
+                id: 'p_ma', cat: 'ph-machines', icon: '🛠️', title: 'مزیت مکانیکی ماشین (MA = Fout / Fin)',
+                desc: 'نشان می‌دهد ماشین چند برابر نیروی ورودی را به نیروی خروجی تبدیل می‌کند.',
+                eq: 'MA = F_out / F_in',
+                vars: [{ id: 'MA', label: 'مزیت مکانیکی (MA)', u: 'num', ex: '' }, { id: 'Fout', label: 'نیروی خروجی (Fout)', u: 'force', ex: 600 }, { id: 'Fin', label: 'نیروی ورودی (Fin)', u: 'force', ex: 150 }],
+                solve: (k) => {
+                    if (k.MA === undefined) return { MA: k.Fout / k.Fin, expr: 'MA = F_out / F_in' };
+                    if (k.Fout === undefined) return { Fout: k.MA * k.Fin, expr: 'F_out = MA · F_in' };
+                    if (k.Fin === undefined) return { Fin: k.Fout / k.MA, expr: 'F_in = F_out / MA' };
+                }
+            },
+            {
+                id: 'p_inclined', cat: 'ph-machines', icon: '📐', title: 'سطح شیب‌دار ایده‌آل (F = mg · h / L)',
+                desc: 'نیروی لازم برای بالا بردن آرام بار روی سطح شیب‌دار بدون اصطکاک.',
+                eq: 'F = m · g · h / L',
+                vars: [{ id: 'F', label: 'نیروی لازم (F)', u: 'force', ex: '' }, { id: 'm', label: 'جرم بار (m)', u: 'mass', ex: 50 }, { id: 'h', label: 'ارتفاع (h)', u: 'len', ex: 1 }, { id: 'L', label: 'طول سطح (L)', u: 'len', ex: 5 }],
+                solve: (k) => {
+                    if (k.F === undefined) return { F: k.m * 9.80665 * k.h / k.L, expr: 'F = mgh / L' };
+                    if (k.m === undefined) return { m: k.F * k.L / (9.80665 * k.h), expr: 'm = FL / (gh)' };
+                    if (k.h === undefined) return { h: k.F * k.L / (k.m * 9.80665), expr: 'h = FL / (mg)' };
+                    if (k.L === undefined) return { L: k.m * 9.80665 * k.h / k.F, expr: 'L = mgh / F' };
+                }
+            },
+            {
+                id: 'p_pulley', cat: 'ph-machines', icon: '🪝', title: 'قرقره ایده‌آل (F = W / n)',
+                desc: 'در آرایش ایده‌آل، نیروی کشش برابر وزن بار تقسیم بر تعداد رشته‌های طناب نگهدارنده بار است.',
+                eq: 'F = W / n',
+                vars: [{ id: 'F', label: 'نیروی کشش (F)', u: 'force', ex: '' }, { id: 'W', label: 'وزن بار (W)', u: 'force', ex: 400 }, { id: 'n', label: 'تعداد رشته‌های نگهدارنده (n)', u: 'num', ex: 4 }],
+                solve: (k) => {
+                    if (k.F === undefined) return { F: k.W / k.n, expr: 'F = W / n' };
+                    if (k.W === undefined) return { W: k.F * k.n, expr: 'W = F · n' };
+                    if (k.n === undefined) return { n: k.W / k.F, expr: 'n = W / F' };
+                }
+            },
         ];
 
         /* =====================================================================
@@ -1544,6 +1615,7 @@
 
         function renderDecoderCategory(container) {
             container.innerHTML = `
+                ${renderPhysicsLearning(catId)}
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/10 dark:border-white/10">
                     <div>
                         <h3 class="text-base sm:text-lg font-black">کدخوان بصری و معکوس قطعات الکترونیکی</h3>
@@ -2474,6 +2546,96 @@
             paintUnitCards();
         }
 
+        const PHYS_LEARNING = {
+            'ph-kin': {
+                overview: 'سینماتیک حرکت را توصیف می‌کند؛ بدون آنکه علت حرکت را بررسی کند. برای حل مسئله، ابتدا مبدأ، جهت مثبت، سرعت اولیه و شتاب را مشخص کنید.',
+                concepts: ['مکان و جابه‌جایی با مسافت یکی نیستند؛ جابه‌جایی کمیتی برداری است.', 'سرعت متوسط از تقسیم جابه‌جایی بر زمان به‌دست می‌آید.', 'معادلات حرکت با شتاب ثابت فقط وقتی معتبرند که شتاب در بازه بررسی ثابت باشد.'],
+                example: 'خودرویی از سکون با شتاب ۲ متر بر مجذور ثانیه به مدت ۵ ثانیه حرکت می‌کند: سرعت نهایی ۱۰ m/s و جابه‌جایی ۲۵ m است.',
+                lab: { title: 'آزمایش حرکت با شتاب ثابت', label: 'زمان حرکت', min: 0, max: 10, step: 0.5, value: 5, unit: 'ثانیه', calc: v => ({ main: (2*v+v*v).toFixed(2)+' متر', detail: 'با سرعت اولیه ۲ m/s و شتاب ۲ m/s²؛ سرعت نهایی '+(2+2*v).toFixed(2)+' m/s' }) }
+            },
+            'ph-dyn': {
+                overview: 'دینامیک رابطه نیرو و تغییر حرکت را بررسی می‌کند. نیروها را با رسم نمودار جسم آزاد شناسایی کنید و سپس برآیند نیروها را در هر محور بنویسید.',
+                concepts: ['قانون دوم نیوتن: برآیند نیروها برابر جرم ضربدر شتاب است.', 'اصطکاک جنبشی خلاف جهت لغزش نسبی عمل می‌کند.', 'کار انتقال انرژی می‌دهد؛ انرژی جنبشی به سرعت و جرم وابسته است.'],
+                example: 'اگر نیروی خالص ۲۰ نیوتن به جسم ۵ کیلوگرمی وارد شود، شتاب آن ۴ m/s² خواهد بود.',
+                lab: { title: 'آزمایش انرژی جنبشی', label: 'سرعت جسم ۲ کیلوگرمی', min: 0, max: 20, step: 1, value: 10, unit: 'm/s', calc: v => ({ main: (v*v).toFixed(1)+' ژول', detail: 'انرژی جنبشی جسم ۲ kg؛ با دو برابر شدن سرعت، انرژی چهار برابر می‌شود.' }) }
+            },
+            'ph-fluid': {
+                overview: 'مکانیک سیالات رفتار مایعات و گازها را در حالت سکون و حرکت بررسی می‌کند. فشار در سیال ساکن با عمق افزایش می‌یابد و در جریان ایده‌آل، پیوستگی و برنولی به کار می‌روند.',
+                concepts: ['فشار برابر نیرو بر واحد سطح است.', 'فشار پیمانه‌ای ستون مایع برابر ρgh است و به شکل ظرف وابسته نیست.', 'معادله برنولی برای جریان پایا و تراکم‌ناپذیرِ ایده‌آل در امتداد خط جریان کاربرد دارد.'],
+                example: 'در آب با چگالی تقریبی ۱۰۰۰ kg/m³، فشار پیمانه‌ای در عمق ۲ متر حدود ۱۹٫۶ kPa است.',
+                lab: { title: 'آزمایش فشار با عمق', label: 'عمق در آب', min: 0, max: 10, step: 0.5, value: 2, unit: 'متر', calc: v => ({ main: (1000*9.80665*v/1000).toFixed(2)+' کیلوپاسکال', detail: 'فشار پیمانه‌ای آب با چگالی ۱۰۰۰ kg/m³؛ فشار جو در این مقدار منظور نشده است.' }) }
+            },
+            'ph-thermo': {
+                overview: 'ترمودینامیک تبدیل انرژی، گرما، کار و خواص حالت ماده را بررسی می‌کند. برای محاسبه گرمای محسوس از گرمای ویژه و برای تغییر فاز از گرمای نهان استفاده می‌شود.',
+                concepts: ['دما شاخص وضعیت گرمایی است؛ گرما انرژیِ در حال انتقال به علت اختلاف دماست.', 'در قانون اول، با قرارداد کارِ انجام‌شده توسط سیستم: ΔU = Q − W.', 'دمای مطلق در رابطه گاز ایده‌آل باید بر حسب کلوین وارد شود.'],
+                example: 'برای گرم‌کردن ۱ kg آب به اندازه ۱۰°C با c≈4184 J/(kg·K)، حدود ۴۱٫۸۴ kJ انرژی لازم است.',
+                lab: { title: 'آزمایش گرمایش آب', label: 'افزایش دمای یک کیلوگرم آب', min: 0, max: 80, step: 1, value: 10, unit: '°C', calc: v => ({ main: (4184*v/1000).toFixed(2)+' کیلوژول', detail: 'با فرض c آب برابر ۴۱۸۴ J/(kg·K) و بدون اتلاف گرما.' }) }
+            },
+            'ph-wave': {
+                overview: 'موج انتقال انرژی و اطلاعات است، نه انتقال خالص ماده. صوت موج مکانیکی و نیازمند محیط است؛ نور موج الکترومغناطیسی است و در خلأ نیز منتشر می‌شود.',
+                concepts: ['سرعت موج از حاصل‌ضرب طول موج در بسامد به‌دست می‌آید.', 'در بازتاب، زاویه تابش با زاویه بازتاب برابر است.', 'در شکست نور، قانون اسنل رابطه زاویه‌ها و ضریب شکست دو محیط را بیان می‌کند.'],
+                example: 'صدایی با بسامد ۵۰۰ Hz در هوا با سرعت تقریبی ۳۴۳ m/s طول موجی حدود ۰٫۶۸۶ متر دارد.',
+                lab: { title: 'آزمایش طول موج صوت', label: 'بسامد صوت', min: 100, max: 2000, step: 50, value: 500, unit: 'Hz', calc: v => ({ main: (343/v).toFixed(3)+' متر', detail: 'طول موج در هوا با سرعت صوت فرضی ۳۴۳ m/s؛ دما و شرایط محیط روی سرعت اثر دارند.' }) }
+            },
+            'ph-machines': {
+                overview: 'ماشین‌های ساده مقدار نیرو یا جهت آن را تغییر می‌دهند و انجام کار را آسان‌تر می‌کنند؛ در حالت ایده‌آل کار ورودی و خروجی برابر است. در ماشین واقعی بخشی از انرژی به علت اصطکاک تلف می‌شود.',
+                concepts: ['اهرم با تعادل گشتاورها کار می‌کند: نیرو × بازوی نیرو.', 'قرقره متحرک و مجموعه قرقره‌ها نیروی لازم را کم می‌کنند اما مسیر کشیدن طناب بیشتر می‌شود.', 'سطح شیب‌دار نیروی لازم را کاهش می‌دهد، ولی مسیر حرکت بار را افزایش می‌دهد.', 'مزیت مکانیکی واقعی و بازده به اصطکاک و طراحی وابسته‌اند.'],
+                example: 'اگر بار ۶۰۰ نیوتنی با نیروی ورودی ۱۵۰ نیوتن جابه‌جا شود، مزیت مکانیکی برابر ۴ است؛ این نسبت به‌تنهایی بازده را مشخص نمی‌کند.',
+                lab: { title: 'آزمایش قرقره ایده‌آل', label: 'وزن بار', min: 100, max: 1000, step: 50, value: 400, unit: 'نیوتن', calc: v => ({ main: (v/4).toFixed(1)+' نیوتن', detail: 'نیروی کشش ایده‌آل با ۴ رشته طناب نگهدارنده؛ اصطکاک و وزن قرقره نادیده گرفته شده‌اند.' }) }
+            },
+            'ph-emmod': {
+                overview: 'الکترومغناطیس برهم‌کنش بارهای الکتریکی، میدان‌های الکتریکی و مغناطیسی و القای الکترومغناطیسی را بررسی می‌کند. فیزیک مدرن نیز پدیده‌هایی مانند فوتون و هم‌ارزی جرم و انرژی را توضیح می‌دهد.',
+                concepts: ['میدان الکتریکی نیرو بر واحد بار آزمون مثبت است.', 'نیروی مغناطیسی بر بار متحرک به جهت سرعت و میدان وابسته است.', 'القای فارادی اساس کار ژنراتورها و ترانسفورماتورهاست.'],
+                example: 'فوتونی با طول موج ۵۰۰ نانومتر انرژی‌ای در حدود ۳٫۹۷×۱۰⁻¹⁹ ژول دارد.'
+            }
+        };
+
+        function renderPhysicsLearning(catId) {
+            const lesson = PHYS_LEARNING[catId];
+            if (!lesson) return '';
+            const lab = lesson.lab;
+            return `
+                <section class="rounded-3xl border border-[#34C759]/25 bg-gradient-to-br from-[#34C759]/10 to-[#007AFF]/5 p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center gap-2"><span class="text-xl">📖</span><h4 class="font-black text-sm sm:text-base">آموزش مفهومی و نکات کلیدی</h4></div>
+                    <p class="text-xs sm:text-sm leading-7 text-[#3A3A3C] dark:text-[#E5E5EA]">${lesson.overview}</p>
+                    <ul class="space-y-1.5 text-xs sm:text-sm leading-6 text-[#636366] dark:text-[#C7C7CC]">${lesson.concepts.map(x => `<li>• ${x}</li>`).join('')}</ul>
+                    <div class="rounded-2xl bg-white/75 dark:bg-black/20 border border-black/5 dark:border-white/10 p-3">
+                        <div class="text-[11px] font-black text-[#248A3D] dark:text-[#30D158] mb-1">مثال عددی حل‌شده</div>
+                        <p class="text-xs leading-6">${lesson.example}</p>
+                    </div>
+                    ${lab ? `
+                    <div class="rounded-2xl bg-white/80 dark:bg-black/20 border border-[#007AFF]/20 p-3 space-y-2" data-physics-lab>
+                        <div class="flex items-center gap-2"><span>🧪</span><strong class="text-xs">${lab.title}</strong></div>
+                        <div class="flex items-center justify-between gap-2 text-[11px]"><label for="physicsLabRange">${lab.label}</label><span id="physicsLabValue" class="font-mono font-bold ltr-num">${lab.value} ${lab.unit}</span></div>
+                        <input id="physicsLabRange" type="range" min="${lab.min}" max="${lab.max}" step="${lab.step}" value="${lab.value}" class="w-full accent-[#007AFF]" />
+                        <div class="rounded-xl bg-[#007AFF]/10 p-2.5">
+                            <div class="text-[10px] text-[#636366] dark:text-[#AEAEB2]">نتیجه محاسبه زنده</div>
+                            <div id="physicsLabMain" class="text-lg font-black text-[#007AFF] dark:text-[#409CFF] ltr-num"></div>
+                            <p id="physicsLabDetail" class="text-[11px] leading-5 text-[#636366] dark:text-[#C7C7CC]"></p>
+                        </div>
+                    </div>` : ''}
+                </section>
+            `;
+        }
+
+        function bindPhysicsLearningLab(catId, container) {
+            const lab = PHYS_LEARNING[catId]?.lab;
+            if (!lab) return;
+            const range = container.querySelector('#physicsLabRange');
+            const value = container.querySelector('#physicsLabValue');
+            const main = container.querySelector('#physicsLabMain');
+            const detail = container.querySelector('#physicsLabDetail');
+            const update = () => {
+                const n = Number(range.value);
+                const result = lab.calc(n);
+                value.textContent = n + ' ' + lab.unit;
+                main.textContent = result.main;
+                detail.textContent = result.detail;
+            };
+            range.addEventListener('input', update);
+            update();
+        }
+
         function renderFormulaCategory(container, catId) {
             const catMeta = Object.values(HUB_CATEGORIES).flat().find((c) => c.id === catId);
             const list = FORMULAS.filter((f) => f.cat === catId);
@@ -2505,6 +2667,8 @@
                     `).join('')}
                 </div>
             `;
+
+            bindPhysicsLearningLab(catId, container);
 
             container.querySelectorAll('.fcard-open-btn').forEach((btn) => {
                 btn.addEventListener('click', () => openFormulaModal(btn.dataset.fOpen));
