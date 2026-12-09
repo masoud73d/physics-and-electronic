@@ -2232,85 +2232,133 @@
            ۷. مرجع کامل قطعات و نمادهای الکترونیکی (el-parts)
            ===================================================================== */
         const PARTS_LIST = [
-            { fa: 'مقاومت الکتریکی', en: 'Resistor', sym: 'R', kind: 'Passive', types: 'ثابت، SMD، فیلم کربنی و فلزی', app: 'محدود کردن جریان، تقسیم ولتاژ و بایاس', calcId: 'f_ohm', btn: 'قانون اهم' },
-            { fa: 'پتانسیومتر و رئوستا', en: 'Potentiometer / Rheostat', sym: 'VR / POT', kind: 'Passive', types: 'خطی، لگاریتمی، چنددوره', app: 'تنظیم ولتاژ، کنترل صدا و روشنایی', calcId: 'f_vdiv', btn: 'مقسم ولتاژ' },
-            { fa: 'خازن الکتریکی', en: 'Capacitor', sym: 'C', kind: 'Passive', types: 'سرامیکی، الکترولیتی، تانتالیوم، پلی‌استر', app: 'ذخیره انرژی، فیلتر و تایمینگ RC', calcId: 'f_cap_e', btn: 'انرژی خازن' },
-            { fa: 'سلف یا القاگر', en: 'Inductor', sym: 'L', kind: 'Passive', types: 'هوایی، فریت، حلقوی، SMD', app: 'ذخیره انرژی مغناطیسی و رزونانس LC', calcId: 'f_res_lc', btn: 'رزونانس LC' },
-            { fa: 'دیود و پل دیود', en: 'Diode / Bridge Rectifier', sym: 'D / BR', kind: 'Passive', types: 'یکسوساز، شاتکی، سوئیچینگ سریع، پل دیود', app: 'عبور جریان یک‌طرفه و یکسوسازی', calcId: 'f_ripple', btn: 'ریپل پل دیودی' },
-            { fa: 'دیود زنر و LED', en: 'Zener Diode & LED', sym: 'Z / LED', kind: 'Passive', types: 'زنر تنظیم ولتاژ، LED روشنایی و جریان ثابت', app: 'تثبیت ولتاژ و تولید نور', calcId: 'f_zener', btn: 'محاسبه زنر' },
-            { fa: 'ترانزیستور BJT، FET و MOSFET', en: 'BJT / FET / MOSFET', sym: 'T / Q', kind: 'Active', types: 'NPN، PNP، N-Channel و P-Channel', app: 'تقویت سیگنال و کلیدزنی', calcId: 'f_bjt', btn: 'بایاس BJT' },
-            { fa: 'مدار مجتمع (IC)، ۵۵۵ و LM317', en: 'Integrated Circuit (IC)', sym: 'IC / U', kind: 'Active', types: 'آنالوگ (555، LM317، OP-AMP) و دیجیتال', app: 'تایمر، رگولاتور و پردازش', calcId: 'f_adc', btn: 'مبدل ADC' },
-            { fa: 'تقویت‌کننده عملیاتی', en: 'Operational Amplifier', sym: 'OP-AMP', kind: 'Active', types: 'معکوس‌کننده، غیرمعکوس‌کننده، مقایسه‌گر', app: 'تقویت سیگنال و فیلتر فعال', calcId: 'f_opamp', btn: 'بهره آپ‌امپ' },
-            { fa: 'تریستور SCR، ترایاک و دیاک', en: 'SCR / TRIAC / DIAC', sym: 'SCR / TRIAC', kind: 'Electromechanical', types: 'SCR (A, K, G)، TRIAC و DIAC', app: 'کنترل فاز و توان در مدارات AC', calcId: 'f_pow_vi', btn: 'محاسبه توان' },
-            { fa: 'رله الکترومغناطیسی', en: 'Relay', sym: 'RLY / K', kind: 'Electromechanical', types: 'رله کویل DC/AC، SSR، فرمان مستقیم/معکوس', app: 'قطع و وصل بارهای پرجریان با ایزولاسیون', calcId: 'f_ohm', btn: 'محاسبه کویل' },
-            { fa: 'موتور الکتریکی (DC، پله‌ای، سروو)', en: 'Electric Motor', sym: 'M', kind: 'Electromechanical', types: 'موتور DC، موتور پله‌ای، سروو موتور', app: 'تبدیل انرژی الکتریکی به مکانیکی', calcId: 'f_motor', btn: 'توان موتور' },
-            { fa: 'فیوز محافظ جریان', en: 'Fuse / Resettable', sym: 'F / RESET', kind: 'Passive', types: 'فیوز ذوب‌شونده و خودترمیم‌شونده PTC', app: 'محافظت از مدار در برابر اضافه‌جریان', calcId: 'f_pow_ir', btn: 'جریان و توان' },
-            { fa: 'باتری و منبع تغذیه (AC / DC)', en: 'Battery / PSU (AC & DC)', sym: 'BT / PSU', kind: 'Active', types: 'لیتیوم، سرب‌اسید و منبع تغذیه AC/DC', app: 'تأمین انرژی الکتریکی مدار', calcId: 'f_batt', btn: 'عمر باتری' },
-            { fa: 'کلید و سوئیچ', en: 'Switch', sym: 'SW / S', kind: 'Electromechanical', types: 'ضامن، دکمه‌ای، انتخاب‌کننده', app: 'قطع و وصل جریان و ارسال فرمان', calcId: 'f_tau_rc_rl', btn: 'ثابت زمانی RC' },
-            { fa: 'مبدل ADC / DAC و PWM', en: 'ADC / DAC / PWM', sym: 'ADC / PWM', kind: 'Active', types: 'مبدل آنالوگ به دیجیتال، دیجیتال به آنالوگ و PWM', app: 'نمونه‌برداری آنالوگ و کنترل میانگین ولتاژ', calcId: 'f_pwm', btn: 'محاسبه PWM' }
+            {id:'resistor',fa:'مقاومت الکتریکی',en:'Resistor',sym:'R',kind:'Passive',types:'ثابت، متغیر، SMD، فیلم فلزی',app:'محدودکردن جریان، تقسیم ولتاژ و بایاس',calcId:'f_ohm'},
+            {id:'pot',fa:'پتانسیومتر و رئوستا',en:'Potentiometer / Rheostat',sym:'VR',kind:'Passive',types:'خطی، لگاریتمی، چنددوره',app:'تنظیم ولتاژ، صدا و روشنایی',calcId:'f_vdiv'},
+            {id:'capacitor',fa:'خازن الکتریکی',en:'Capacitor',sym:'C',kind:'Passive',types:'سرامیکی، الکترولیتی، تانتالیوم، فیلمی',app:'ذخیره انرژی، فیلتر و تایمینگ RC',calcId:'f_cap_e'},
+            {id:'inductor',fa:'سلف یا القاگر',en:'Inductor',sym:'L',kind:'Passive',types:'هوایی، فریت، حلقوی، SMD',app:'ذخیره انرژی مغناطیسی و فیلتر',calcId:'f_res_lc'},
+            {id:'diode',fa:'دیود و پل دیود',en:'Diode / Bridge Rectifier',sym:'D / BR',kind:'Passive',types:'یکسوساز، شاتکی، سریع، پل دیود',app:'عبور یک‌طرفه جریان و یکسوسازی',calcId:'f_ripple'},
+            {id:'zener',fa:'دیود زنر',en:'Zener Diode',sym:'ZD',kind:'Passive',types:'زنر با ولتاژ شکست‌های مختلف',app:'مرجع و تثبیت ساده ولتاژ',calcId:'f_zener'},
+            {id:'led',fa:'دیود نورافشان',en:'Light Emitting Diode',sym:'LED',kind:'Passive',types:'تک‌رنگ، RGB، توان‌بالا، مادون‌قرمز',app:'نمایش وضعیت، روشنایی و سیگنال نوری',calcId:'f_led'},
+            {id:'transistor',fa:'ترانزیستور BJT',en:'Bipolar Junction Transistor',sym:'Q / T',kind:'Active',types:'NPN و PNP',app:'تقویت سیگنال و کلیدزنی بار',calcId:'f_bjt'},
+            {id:'mosfet',fa:'ماسفت',en:'MOSFET',sym:'Q',kind:'Active',types:'کانال N و P، افزایشی و تخلیه‌ای',app:'کلیدزنی سریع و کنترل توان',calcId:'f_mosfet'},
+            {id:'fet',fa:'ترانزیستور JFET',en:'Junction FET',sym:'JFET',kind:'Active',types:'کانال N و P',app:'ورودی امپدانس بالا و تقویت کم‌نویز',calcId:'f_bjt'},
+            {id:'ic',fa:'مدار مجتمع (IC)',en:'Integrated Circuit',sym:'IC / U',kind:'Active',types:'آنالوگ، دیجیتال و ترکیبی',app:'اجرای عملکردهای پیچیده در یک تراشه',calcId:'f_adc'},
+            {id:'timer555',fa:'تایمر ۵۵۵',en:'555 Timer IC',sym:'NE555',kind:'Active',types:'Bipolar، CMOS و دوگانه 556',app:'تولید پالس، زمان‌سنجی و نوسان‌سازی',calcId:'f_pwm'},
+            {id:'regulator',fa:'رگولاتور LM317',en:'Adjustable Voltage Regulator',sym:'LM317',kind:'Active',types:'رگولاتور خطی قابل تنظیم',app:'ساخت منبع تغذیه با خروجی قابل تنظیم',calcId:'f_pow_vi'},
+            {id:'opamp',fa:'تقویت‌کننده عملیاتی',en:'Operational Amplifier',sym:'OP-AMP',kind:'Active',types:'عمومی، کم‌نویز، دقیق، Rail-to-Rail',app:'تقویت، فیلتر و پردازش سیگنال آنالوگ',calcId:'f_opamp'},
+            {id:'scr',fa:'تریستور SCR',en:'Silicon Controlled Rectifier',sym:'SCR',kind:'Active',types:'حساس و قدرت',app:'یکسوسازی کنترل‌شده و کنترل توان',calcId:'f_pow_vi'},
+            {id:'triac',fa:'ترایاک',en:'TRIAC',sym:'TRIAC',kind:'Active',types:'حساس و قدرت',app:'کنترل توان بارهای AC',calcId:'f_pow_vi'},
+            {id:'diac',fa:'دیاک',en:'DIAC',sym:'DIAC',kind:'Passive',types:'دوطرفه با ولتاژ شکست مشخص',app:'تحریک گیت ترایاک',calcId:'f_pow_vi'},
+            {id:'relay',fa:'رله الکترومغناطیسی',en:'Relay',sym:'K / RLY',kind:'Electromechanical',types:'DC/AC، SPST/SPDT، SSR',app:'قطع و وصل بار با جداسازی مدار فرمان',calcId:'f_ohm'},
+            {id:'motor',fa:'موتور الکتریکی DC',en:'DC Motor',sym:'M',kind:'Electromechanical',types:'جاروبک‌دار و براشلس',app:'تبدیل انرژی الکتریکی به حرکت دورانی',calcId:'f_motor'},
+            {id:'stepper',fa:'موتور پله‌ای',en:'Stepper Motor',sym:'M',kind:'Electromechanical',types:'تک‌قطبی، دوقطبی، هیبریدی',app:'حرکت گام‌به‌گام و موقعیت‌یابی',calcId:'f_stepper'},
+            {id:'servo',fa:'سرووموتور',en:'Servo Motor',sym:'SERVO',kind:'Electromechanical',types:'موقعیت، چرخش پیوسته، صنعتی',app:'کنترل موقعیت یا سرعت با بازخورد',calcId:'f_motor'},
+            {id:'fuse',fa:'فیوز و محافظ جریان',en:'Fuse / PTC',sym:'F',kind:'Passive',types:'ذوب‌شونده، سریع، کندکار، PTC',app:'حفاظت در اضافه‌جریان و اتصال کوتاه',calcId:'f_pow_ir'},
+            {id:'battery',fa:'باتری',en:'Battery',sym:'BT',kind:'Active',types:'آلکالاین، لیتیوم‌یون، LiFePO4، سرب‌اسید',app:'ذخیره و تأمین انرژی DC',calcId:'f_batt'},
+            {id:'psu',fa:'منبع تغذیه AC/DC',en:'Power Supply Unit',sym:'PSU',kind:'Active',types:'خطی، سوئیچینگ، AC/DC و DC/DC',app:'تبدیل و تنظیم انرژی ورودی',calcId:'f_pow_vi'},
+            {id:'switch',fa:'کلید و سوئیچ',en:'Switch',sym:'SW',kind:'Electromechanical',types:'فشاری، ضامن‌دار، لغزشی، میکروسوئیچ',app:'قطع و وصل جریان یا ارسال فرمان',calcId:'f_tau_rc_rl'},
+            {id:'transformer',fa:'ترانسفورماتور',en:'Transformer',sym:'T',kind:'Passive',types:'کاهنده، افزاینده، ایزوله، جریان',app:'تغییر ولتاژ AC و ایزولاسیون',calcId:'f_transformer'},
+            {id:'adc',fa:'مبدل آنالوگ به دیجیتال',en:'ADC',sym:'ADC',kind:'Active',types:'SAR، دلتا-سیگما، Flash',app:'تبدیل سیگنال پیوسته به داده دیجیتال',calcId:'f_adc'},
+            {id:'dac',fa:'مبدل دیجیتال به آنالوگ',en:'DAC',sym:'DAC',kind:'Active',types:'R-2R، مقاومتی، دلتا-سیگما',app:'تبدیل داده دیجیتال به ولتاژ یا جریان',calcId:'f_adc'},
+            {id:'pwm',fa:'مدولاسیون پهنای پالس',en:'PWM',sym:'PWM',kind:'Active',types:'لبه‌هم‌تراز، مرکزهم‌تراز، مکمل',app:'کنترل توان متوسط، موتور و روشنایی',calcId:'f_pwm'}
         ];
 
+        const PART_DETAILS = {
+            resistor:{intro:'مقاومت قطعه‌ای پسیو است که در برابر عبور جریان مخالفت ایجاد می‌کند و مقدار آن با اهم (Ω) بیان می‌شود.',operation:'طبق قانون اهم، ولتاژ دو سر مقاومت برابر جریان ضربدر مقدار مقاومت است. انرژی عبوری عمدتاً به گرما تبدیل می‌شود.',applications:['محدودکردن جریان LED و ورودی‌ها','تقسیم ولتاژ و تنظیم بایاس ترانزیستور','تعیین بهره و فیدبک مدارهای آنالوگ','پول‌آپ و پول‌داون ورودی دیجیتال'],types:['کربنی و فیلم فلزی','سیمی و توان‌بالا','SMD و شبکه مقاومتی','مقاومت متغیر'],selection:'مقدار اهم، توان نامی، تلرانس، ضریب دمایی و نوع نصب را بررسی کنید.',caution:'توان تلف‌شده و دمای کاری را در نظر بگیرید و قطعه‌ای با حاشیه توان مناسب انتخاب کنید.'},
+            pot:{intro:'پتانسیومتر مقاومت سه‌پایه قابل تنظیم است؛ پایه میانی به جاروبک متحرک وصل می‌شود. استفاده از دو پایه معمولاً نقش رئوستا دارد.',operation:'با چرخاندن محور، نسبت مقاومت دو بخش تغییر می‌کند و در اتصال تقسیم ولتاژ، خروجی قابل تنظیم می‌شود.',applications:['تنظیم صدا و روشنایی','تنظیم مرجع ولتاژ و کالیبراسیون','تنظیم ورودی مدارهای کنترلی'],types:['خطی','لگاریتمی','چنددوره','تریمر نصب روی برد'],selection:'مقدار مقاومت، توان، منحنی خطی یا لگاریتمی و تعداد دور را بررسی کنید.',caution:'برای کنترل مستقیم بار پرجریان مناسب نیست؛ در این کاربرد از درایور استفاده می‌شود.'},
+            capacitor:{intro:'خازن انرژی را در میدان الکتریکی بین دو الکترود ذخیره می‌کند و ظرفیت آن با فاراد (F) سنجیده می‌شود.',operation:'هنگام شارژ بار روی صفحات جمع می‌شود و هنگام تخلیه انرژی به مدار بازمی‌گردد؛ خازن با تغییر ناگهانی ولتاژ مخالفت می‌کند.',applications:['صاف‌کردن ریپل خروجی یکسوساز','فیلتر نویز و بای‌پس کنار IC','کوپلینگ سیگنال','تعیین زمان در مدار RC'],types:['سرامیکی MLCC','الکترولیتی آلومینیومی','تانتالیوم','فیلم پلی‌استر و پلی‌پروپیلن'],selection:'ظرفیت، ولتاژ نامی، تلرانس، ESR، جریان ریپل، دما و قطبیت را بررسی کنید.',caution:'خازن قطب‌دار باید درست نصب شود و ممکن است پس از خاموشی شارژ باقی‌مانده داشته باشد.'},
+            inductor:{intro:'سلف سیم‌پیچی است که با عبور جریان میدان مغناطیسی ایجاد می‌کند و انرژی را در آن ذخیره می‌سازد.',operation:'تغییر جریان سلف ولتاژ القایی ایجاد می‌کند؛ بنابراین سلف با تغییر سریع جریان مخالفت می‌کند.',applications:['فیلتر منابع تغذیه سوئیچینگ','مبدل‌های Buck و Boost','مدارهای تشدید LC','فیلتر EMI'],types:['هسته هوا','فریت','هسته آهنی','سلف حلقوی و SMD'],selection:'اندوکتانس، جریان اشباع، مقاومت DC، جریان مجاز و فرکانس کاری را بررسی کنید.',caution:'عبور جریان بیش از جریان اشباع می‌تواند باعث افت اندوکتانس و داغی شود.'},
+            diode:{intro:'دیود نیمه‌رسانایی است که در حالت معمول جریان را در جهت مستقیم عبور می‌دهد و در جهت معکوس مسدود می‌کند. پل دیود از چهار دیود برای یکسوسازی تمام‌موج استفاده می‌کند.',operation:'پیوند PN با بایاس مستقیم هدایت می‌کند. پل دیود هر دو نیم‌چرخه AC را به خروجی با قطبیت یکسان تبدیل می‌کند.',applications:['یکسوسازی ورودی AC','محافظت در برابر قطب معکوس','هرزگردی بار القایی با دیود مناسب','آشکارسازی سیگنال'],types:['یکسوساز عمومی','شاتکی با افت کمتر','Fast Recovery','پل دیود یکپارچه'],selection:'جریان متوسط، ولتاژ معکوس، افت مستقیم، سرعت بازیابی و دفع گرما را بررسی کنید.',caution:'طراحی متصل به برق شهر نیازمند عایق‌کاری و قطعات دارای رده‌بندی مناسب است.'},
+            zener:{intro:'دیود زنر برای کار در ناحیه شکست معکوس طراحی شده و در محدوده جریان کاری، ولتاژ تقریباً ثابتی دارد.',operation:'پس از رسیدن ولتاژ معکوس به مقدار زنر، جریان افزایش می‌یابد؛ مقاومت سری باید جریان را محدود کند.',applications:['مرجع ولتاژ ساده','محدودسازی ولتاژ ورودی','حفاظت ابتدایی اضافه‌ولتاژ','کلمپ سیگنال'],types:['زنر مرجع ولتاژ','زنر توان‌بالا','آرایه زنر'],selection:'ولتاژ زنر، توان مجاز، جریان کاری و تلرانس را انتخاب کنید.',caution:'زنر بدون محدودکننده جریان نباید مستقیماً به منبع ولتاژ وصل شود.'},
+            led:{intro:'LED دیودی است که هنگام عبور جریان مستقیم از پیوند نیمه‌رسانای آن نور تولید می‌شود.',operation:'بازترکیب الکترون و حفره انرژی را به شکل فوتون آزاد می‌کند؛ شدت نور به جریان و ویژگی قطعه وابسته است.',applications:['چراغ نشانگر','روشنایی عمومی و نور پس‌زمینه','نمایشگرهای عددی','فرستنده مادون‌قرمز'],types:['تک‌رنگ','RGB','توان‌بالا','مادون‌قرمز و فرابنفش'],selection:'رنگ یا طول موج، جریان نامی، ولتاژ مستقیم، شدت نور و دفع حرارت را بررسی کنید.',caution:'LED معمولی به محدودکننده جریان مناسب نیاز دارد.'},
+            transistor:{intro:'ترانزیستور BJT قطعه‌ای سه‌پایه با بیس، کلکتور و امیتر است؛ جریان کوچک بیس می‌تواند جریان بزرگ‌تری را کنترل کند.',operation:'در ناحیه فعال برای تقویت و در قطع و اشباع برای کلیدزنی استفاده می‌شود. نوع NPN و PNP جهت جریان متداول را تعیین می‌کند.',applications:['تقویت صوت و سیگنال','راه‌اندازی رله از طریق درایور','کلیدزنی دیجیتال','منابع جریان'],types:['NPN','PNP','سیگنال کوچک','قدرت و دارلینگتون'],selection:'نوع، ولتاژ، جریان، توان، بهره و فرکانس را بررسی کنید.',caution:'برای بارهای القایی از مسیر هرزگرد مناسب استفاده کنید و محدودیت توان و دما را رعایت کنید.'},
+            mosfet:{intro:'MOSFET ترانزیستور اثر میدان با پایه‌های گیت، درین و سورس است؛ ولتاژ گیت کانال رسانا را کنترل می‌کند.',operation:'با ولتاژ مناسب گیت-سورس کانال شکل می‌گیرد. مقاومت روشن RDS(on) باعث افت ولتاژ و تلفات می‌شود.',applications:['کنترل موتور و بار توان','مبدل‌های سوئیچینگ','کلید الکترونیکی سریع','مدیریت باتری'],types:['کانال N و P','افزایشی و تخلیه‌ای','Logic-Level','سیلیکونی و SiC'],selection:'VGS مجاز، ولتاژ درایو، RDS(on)، بار گیت، جریان و دفع حرارت مهم‌اند.',caution:'گیت به الکتریسیته ساکن حساس است و ولتاژ آن نباید از حد دیتاشیت فراتر رود.'},
+            fet:{intro:'JFET ترانزیستور اثر میدانی است که ولتاژ گیت، پهنای کانال و در نتیجه جریان درین را کنترل می‌کند.',operation:'با تغییر بایاس معکوس گیت، کانال باریک‌تر یا بازتر شده و جریان تغییر می‌کند.',applications:['ورودی تقویت‌کننده امپدانس بالا','پیش‌تقویت‌کننده صوت','بافر سیگنال','منابع جریان ساده'],types:['کانال N','کانال P','کم‌نویز','JFET دوگانه'],selection:'نوع کانال، جریان و ولتاژ قطع، نویز و ظرفیت ورودی را بررسی کنید.',caution:'حداکثر ولتاژ و توان قطعه باید مطابق دیتاشیت باشد.'},
+            ic:{intro:'مدار مجتمع مجموعه‌ای از قطعات نیمه‌رسانا مانند ترانزیستور، مقاومت و دیود است که روی یک تراشه ساخته شده‌اند.',operation:'اتصالات داخلی عملکردهایی مانند تقویت، منطق، زمان‌سنجی یا پردازش را اجرا می‌کنند و پایه‌ها رابط تراشه با مدارند.',applications:['کنترل و پردازش دیجیتال','تقویت و فیلتر سیگنال','مدیریت تغذیه و شارژ','زمان‌سنجی'],types:['آنالوگ','دیجیتال','میکروکنترلر','ترکیبی و مدیریت توان'],selection:'شماره دقیق، ولتاژ تغذیه، جریان خروجی، پین‌آوت، پکیج و شرایط حرارتی را بررسی کنید.',caution:'پین‌آوت مدل‌های مشابه ممکن است فرق کند؛ دیتاشیت همان قطعه را ببینید.'},
+            timer555:{intro:'تایمر ۵۵۵ یک IC پرکاربرد برای ساخت زمان‌سنج، مولد پالس و نوسان‌ساز است.',operation:'مقایسه‌گرها و فلیپ‌فلاپ داخلی، ولتاژ خازن زمان‌ساز را با آستانه‌های مرجع مقایسه می‌کنند و خروجی را تغییر می‌دهند.',applications:['تولید پالس تک‌پایا','نوسان‌ساز آستابل','تولید PWM ساده','تأخیر زمانی و چشمک‌زن'],types:['NE555 و LM555','TLC555 و LMC555','نسخه دوگانه 556'],selection:'نسخه CMOS یا Bipolar، ولتاژ تغذیه، جریان خروجی و فرکانس را در نظر بگیرید.',caution:'مقادیر R و C و نشتی خازن روی دقت زمان اثر می‌گذارند.'},
+            regulator:{intro:'LM317 رگولاتور خطی قابل تنظیم سه‌پایه است که با دو مقاومت خارجی ولتاژ خروجی آن تعیین می‌شود.',operation:'مدار داخلی مرجع ولتاژ را حفظ می‌کند و با فیدبک، خروجی را تنظیم می‌کند.',applications:['منبع تغذیه آزمایشگاهی ساده','تغذیه قابل تنظیم مدار کم‌مصرف','تنظیم ولتاژ محلی'],types:['LM317 معمولی','نسخه‌های کم‌جریان','رگولاتورهای خطی مشابه'],selection:'اختلاف ورودی و خروجی، جریان، توان تلفاتی و خنک‌کاری را بررسی کنید.',caution:'اختلاف ولتاژ به گرما تبدیل می‌شود؛ هیت‌سینک و حفاظت حرارتی را لحاظ کنید.'},
+            opamp:{intro:'آپ‌امپ تقویت‌کننده تفاضلی با ورودی مثبت و منفی و خروجی است که معمولاً همراه فیدبک استفاده می‌شود.',operation:'اختلاف ولتاژ دو ورودی تقویت می‌شود و فیدبک منفی بهره و رفتار مدار را قابل پیش‌بینی می‌کند.',applications:['تقویت‌کننده معکوس و غیرمعکوس','فیلتر فعال','جمع‌کننده و انتگرال‌گیر','بافر و مقایسه‌گر در مدل مناسب'],types:['عمومی','کم‌نویز','دقت بالا','کم‌مصرف و Rail-to-Rail'],selection:'تغذیه، محدوده ورودی، نرخ تغییر، پهنای‌باند، آفست و نویز را بررسی کنید.',caution:'همه آپ‌امپ‌ها ورودی و خروجی Rail-to-Rail ندارند.'},
+            scr:{intro:'SCR یا یکسوساز کنترل‌شده سیلیکونی قطعه‌ای سه‌پایه با آند، کاتد و گیت است.',operation:'با تحریک گیت روشن می‌شود و تا افت جریان زیر جریان نگهدارنده روشن می‌ماند؛ در AC معمولاً با عبور جریان از صفر خاموش می‌شود.',applications:['یکسوساز کنترل‌شده','کنترل توان گرم‌کن','راه‌اندازها و مدارهای حفاظتی'],types:['SCR حساس','SCR قدرت','ماژول تریستوری'],selection:'ولتاژ و جریان نامی، جریان نگهدارنده، حساسیت گیت و خنک‌کاری را بررسی کنید.',caution:'مدارهای توان بالا و برق شهر نیازمند ایزولاسیون و حفاظت تخصصی‌اند.'},
+            triac:{intro:'ترایاک قطعه‌ای نیمه‌رسانا برای کلیدزنی دوطرفه جریان متناوب است.',operation:'با تحریک گیت در هر نیم‌چرخه هدایت می‌کند و تا افت جریان زیر مقدار نگهدارنده روشن می‌ماند.',applications:['دیمر سازگار','کنترل توان گرم‌کن AC','کنترل دور برخی موتورهای AC'],types:['ترایاک حساس','ترایاک قدرت','Snubberless'],selection:'جریان RMS، ولتاژ، جریان گیت و دفع حرارت را بررسی کنید.',caution:'کنترل فاز برق شهر نیازمند ایزولاسیون و حفاظت مناسب است.'},
+            diac:{intro:'دیاک قطعه‌ای دوطرفه است که تا رسیدن ولتاژ به مقدار شکست، جریان کمی عبور می‌دهد.',operation:'پس از عبور ولتاژ از آستانه شکست در هر قطبیت، هدایت می‌کند و برای تحریک متقارن ترایاک کاربرد دارد.',applications:['تحریک گیت ترایاک','دیمرهای کلاسیک','نوسان‌سازهای ساده'],types:['دیاک دوطرفه با ولتاژ شکست مشخص'],selection:'ولتاژ شکست، تلرانس و جریان مجاز را هماهنگ کنید.',caution:'در مدارهای برق شهر تمام مجموعه می‌تواند خطرناک باشد و باید ایزوله و محصور شود.'},
+            relay:{intro:'رله کلیدی است که با تحریک سیم‌پیچ، کنتاکت‌های مکانیکی را تغییر وضعیت می‌دهد؛ SSR این کار را با نیمه‌رسانا انجام می‌دهد.',operation:'جریان کویل میدان مغناطیسی ایجاد می‌کند و آرمیچر را حرکت می‌دهد تا کنتاکت باز یا بسته شود.',applications:['کنترل بار با سیگنال کم‌قدرت','جداسازی مدار فرمان و قدرت','اتوماسیون و تابلو کنترل'],types:['SPST و SPDT','رله قدرت','SSR','رله زبانه‌ای'],selection:'ولتاژ کویل، تعداد کنتاکت، جریان و ولتاژ بار و نوع بار را بررسی کنید.',caution:'برای کویل DC معمولاً دیود هرزگرد لازم است؛ بار القایی با بار مقاومتی یکسان نیست.'},
+            motor:{intro:'موتور DC انرژی الکتریکی را به حرکت دورانی تبدیل می‌کند.',operation:'جریان در میدان مغناطیسی گشتاور تولید می‌کند؛ سرعت و گشتاور به ولتاژ، جریان و بار وابسته‌اند.',applications:['فن و پمپ کوچک','رباتیک','ابزار بی‌سیم','مکانیزم‌های متحرک'],types:['DC جاروبک‌دار','BLDC','گیربکس‌دار'],selection:'ولتاژ، جریان راه‌اندازی، گشتاور، سرعت و خنک‌کاری را بررسی کنید.',caution:'جریان راه‌اندازی و توقف می‌تواند زیاد باشد؛ درایور و حفاظت متناسب لازم است.'},
+            stepper:{intro:'موتور پله‌ای با دریافت پالس‌های کنترلی، محور را در گام‌های زاویه‌ای مشخص حرکت می‌دهد.',operation:'درایور سیم‌پیچ‌ها را به ترتیب تحریک می‌کند؛ تعداد پالس جابه‌جایی و فرکانس پالس‌ها سرعت را تعیین می‌کند.',applications:['چاپگر و اسکنر','CNC و پرینتر سه‌بعدی','موقعیت‌یابی دقیق'],types:['تک‌قطبی','دوقطبی','هیبریدی','میکرو‌استپ'],selection:'زاویه گام، گشتاور، جریان فاز و نوع درایور را بررسی کنید.',caution:'در سرعت بالا گشتاور کم می‌شود و شتاب نامناسب می‌تواند باعث ازدست‌رفتن گام شود.'},
+            servo:{intro:'سرووموتور سامانه محرکی است که معمولاً با حسگر بازخورد، موقعیت یا سرعت خروجی را کنترل می‌کند.',operation:'کنترل‌کننده فرمان را با بازخورد مقایسه می‌کند و توان موتور را برای کاهش خطا تنظیم می‌کند.',applications:['بازوی رباتیک','ماشین‌آلات صنعتی','کنترل دریچه و موقعیت','مدل‌های RC'],types:['سرووی موقعیت','چرخش پیوسته','سرووی AC و DC صنعتی'],selection:'گشتاور، سرعت، دقت، انکودر، محدوده حرکت و پروتکل فرمان را بررسی کنید.',caution:'نوع فرمان و ولتاژ تغذیه بین مدل‌ها متفاوت است؛ مشخصات سازنده را بررسی کنید.'},
+            fuse:{intro:'فیوز وسیله حفاظتی سری است که در اضافه‌جریان مشخص مدار را قطع می‌کند. PTC خودترمیم‌شونده با گرم‌شدن مقاومتش افزایش می‌یابد.',operation:'در فیوز ذوب‌شونده عنصر داخلی قطع می‌شود؛ PTC پس از رفع خطا و سردشدن می‌تواند به مقاومت پایین برگردد.',applications:['حفاظت ورودی منبع','حفاظت شاخه‌های مدار','حفاظت باتری و سیم‌کشی'],types:['سریع و کندکار','شیشه‌ای و سرامیکی','خودرویی','PTC قابل بازگشت'],selection:'جریان و ولتاژ نامی، ظرفیت قطع و منحنی زمان-جریان را بررسی کنید.',caution:'فیوز را با سیم یا قطعه‌ای با جریان نامی بالاتر جایگزین نکنید.'},
+            battery:{intro:'باتری انرژی شیمیایی را به انرژی الکتریکی DC تبدیل می‌کند و از یک یا چند سلول تشکیل می‌شود.',operation:'واکنش‌های الکتروشیمیایی در الکترودها اختلاف پتانسیل ایجاد می‌کنند؛ ظرفیت معمولاً با Ah یا mAh بیان می‌شود.',applications:['تجهیزات قابل حمل','سامانه پشتیبان و UPS','ابزار بی‌سیم','ذخیره انرژی'],types:['آلکالاین','لیتیوم‌یون و لیتیوم‌پلیمر','LiFePO4','سرب‌اسید'],selection:'ولتاژ، ظرفیت، جریان تخلیه، شیمی سلول، دما و مدار مدیریت باتری را بررسی کنید.',caution:'سلول قابل شارژ به شارژر و حفاظت سازگار نیاز دارد؛ اتصال کوتاه خطرناک است.'},
+            psu:{intro:'منبع تغذیه انرژی ورودی را به ولتاژ و جریان مناسب برای مدار تبدیل می‌کند.',operation:'نوع خطی با ترانس و رگولاتور و نوع سوئیچینگ با کلیدزنی فرکانس بالا و فیلتر انرژی را تبدیل و تنظیم می‌کند.',applications:['تغذیه برد الکترونیکی','شارژر و آداپتور','تجهیزات آزمایشگاهی','اتوماسیون'],types:['خطی','سوئیچینگ AC/DC','مبدل DC/DC','منبع آزمایشگاهی'],selection:'ولتاژ، جریان پیوسته، ریپل، راندمان، ایزولاسیون و حفاظت‌ها را بررسی کنید.',caution:'بخش ورودی AC می‌تواند خطرناک باشد؛ کار روی آن نیازمند آموزش و تجهیزات ایمنی تخصصی است.'},
+            switch:{intro:'کلید مکانیکی مسیر جریان یا وضعیت منطقی مدار را باز و بسته می‌کند.',operation:'در حالت باز مسیر قطع و در حالت بسته اتصال برقرار است؛ برخی کلیدها چند مسیر و وضعیت دارند.',applications:['روشن و خاموش‌کردن دستگاه','انتخاب حالت عملکرد','ورودی دکمه‌ای','تشخیص موقعیت و درب'],types:['فشاری','لغزشی و ضامن‌دار','کلید گردان','میکروسوئیچ'],selection:'تعداد پل و حالت، جریان و ولتاژ نامی و نوع بار را بررسی کنید.',caution:'برای بار القایی یا برق شهر، رده‌بندی کلید و حفاظت اهمیت دارد.'},
+            transformer:{intro:'ترانسفورماتور دو یا چند سیم‌پیچ مغناطیسی دارد و با القای متقابل، انرژی AC را منتقل می‌کند.',operation:'نسبت تعداد دور سیم‌پیچ‌ها نسبت ولتاژ را تعیین می‌کند؛ در حالت ایده‌آل افزایش ولتاژ با کاهش جریان همراه است.',applications:['کاهش یا افزایش ولتاژ AC','ایزولاسیون الکتریکی','منابع تغذیه خطی','اندازه‌گیری جریان و ولتاژ'],types:['کاهنده و افزاینده','ایزوله','هسته EI و حلقوی','ترانس جریان'],selection:'ولتاژ، جریان، توان VA، فرکانس، تلفات و ایزولاسیون را بررسی کنید.',caution:'ترانس معمولی DC ثابت را منتقل نمی‌کند؛ ورودی برق شهر نیازمند عایق‌کاری مناسب است.'},
+            adc:{intro:'ADC سیگنال آنالوگ پیوسته را نمونه‌برداری و به عدد دیجیتال تبدیل می‌کند.',operation:'مبدل در زمان‌های مشخص از ورودی نمونه می‌گیرد و آن را به یکی از سطوح دیجیتال کوانتیزه می‌کند.',applications:['خواندن حسگر دما و فشار','اندازه‌گیری ولتاژ و جریان','ورودی صوت و ابزار دقیق'],types:['SAR','دلتا-سیگما','Flash','Pipeline'],selection:'تعداد بیت، نرخ نمونه‌برداری، مرجع ولتاژ، نویز و دقت را بررسی کنید.',caution:'ورودی باید در محدوده مجاز ADC باشد؛ فیلتر ضد aliasing در اندازه‌گیری مهم است.'},
+            dac:{intro:'DAC داده دیجیتال را به خروجی آنالوگ مانند ولتاژ یا جریان تبدیل می‌کند.',operation:'کد ورودی سطح خروجی متناظر را تعیین می‌کند؛ فیلتر می‌تواند خروجی پله‌ای را هموار کند.',applications:['تولید سیگنال و موج','کنترل مرجع آنالوگ','خروجی صوت','فرمان به تجهیزات'],types:['R-2R','استرینگ مقاومتی','دلتا-سیگما'],selection:'تفکیک‌پذیری، سرعت به‌روزرسانی، خطی‌بودن، نویز و محدوده خروجی را بررسی کنید.',caution:'خروجی ممکن است به بافر یا فیلتر نیاز داشته باشد و نباید بار خارج از توان را مستقیم راه‌اندازی کند.'},
+            pwm:{intro:'PWM روش کنترلی است که با تغییر نسبت زمان روشن‌بودن به دوره تناوب، توان متوسط تحویلی به بار را تنظیم می‌کند.',operation:'سیگنال بین سطح روشن و خاموش جابه‌جا می‌شود؛ نسبت زمان روشن به کل دوره Duty Cycle نام دارد.',applications:['تنظیم روشنایی LED','کنترل سرعت موتور با درایور','تولید خروجی شبه‌آنالوگ با فیلتر','کنترل مبدل سوئیچینگ'],types:['لبه‌هم‌تراز','مرکزهم‌تراز','PWM مکمل','چندکاناله'],selection:'فرکانس، رزولوشن، محدوده Duty و مشخصات درایور بار را بررسی کنید.',caution:'PWM به‌تنهایی توان بار را تأمین نمی‌کند؛ برای بار قدرت طبقه کلیدزنی و حفاظت لازم است.'}
+        };
+
         let partKindFilter = 'all';
+        let partSearchQuery = '';
+        let activePartDetailId = null;
 
-        function renderPartsCategory(container) {
-            container.innerHTML = `
-                <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-black/10 dark:border-white/10">
-                    <div>
-                        <h3 class="text-base sm:text-lg font-black">مرجع کامل قطعات و نمادهای الکترونیکی</h3>
-                        <p class="text-xs text-[#636366] dark:text-[#AEAEB2]">
-                            <strong>AC</strong> = جریان متناوب (Alternating Current) • <strong>DC</strong> = جریان مستقیم (Direct Current)
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" data-pkind="all" class="pkind-btn px-3 py-1.5 rounded-full text-xs font-extrabold ${partKindFilter === 'all' ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] dark:bg-[#2C2C2E]'}">همه</button>
-                        <button type="button" data-pkind="Active" class="pkind-btn px-3 py-1.5 rounded-full text-xs font-extrabold ${partKindFilter === 'Active' ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] dark:bg-[#2C2C2E]'}">اکتیو (Active)</button>
-                        <button type="button" data-pkind="Passive" class="pkind-btn px-3 py-1.5 rounded-full text-xs font-extrabold ${partKindFilter === 'Passive' ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] dark:bg-[#2C2C2E]'}">پسیو (Passive)</button>
-                        <button type="button" data-pkind="Electromechanical" class="pkind-btn px-3 py-1.5 rounded-full text-xs font-extrabold ${partKindFilter === 'Electromechanical' ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] dark:bg-[#2C2C2E]'}">الکترومکانیک</button>
-                    </div>
-                </div>
-                <div id="partsCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 pt-2"></div>
-            `;
+        function renderPartDetail(container, part) {
+            const d = PART_DETAILS[part.id];
+            if (!d) return renderPartsCategory(container, true);
+            const kind = part.kind === 'Active' ? 'فعال' : part.kind === 'Passive' ? 'غیرفعال' : 'الکترومکانیک';
+            const list = (items) => items.map(x => '<li class="leading-7">' + x + '</li>').join('');
+            container.innerHTML =
+                '<div class="space-y-3">' +
+                '<div class="flex items-center justify-between gap-2"><button type="button" id="partDetailBack" class="px-3 py-2 rounded-xl bg-[#007AFF]/10 text-[#007AFF] dark:text-[#409CFF] text-xs font-extrabold">→ بازگشت به فهرست قطعات</button><span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#007AFF]/10 text-[#007AFF]">' + kind + '</span></div>' +
+                '<section class="rounded-3xl p-4 bg-[#F2F2F7] dark:bg-white/[0.045] border border-black/10 dark:border-white/10"><div class="flex items-start justify-between gap-3"><div><h3 class="text-lg font-black">' + part.fa + '</h3><p class="text-xs font-mono text-[#8E8E93] mt-1">' + part.en + '</p></div><span class="rounded-xl px-3 py-2 bg-white dark:bg-[#2C2C2E] font-mono font-black">' + part.sym + '</span></div><p class="text-sm leading-8 mt-4">' + d.intro + '</p></section>' +
+                '<section class="rounded-2xl p-4 bg-white dark:bg-white/[0.035] border border-black/10 dark:border-white/10"><h4 class="font-black text-sm mb-2">⚙️ طرز عملکرد</h4><p class="text-xs sm:text-sm leading-8">' + d.operation + '</p></section>' +
+                '<section class="rounded-2xl p-4 bg-white dark:bg-white/[0.035] border border-black/10 dark:border-white/10"><h4 class="font-black text-sm mb-2">🎯 کاربردها و محل استفاده</h4><ul class="list-disc pr-5 text-xs sm:text-sm">' + list(d.applications) + '</ul></section>' +
+                '<section class="rounded-2xl p-4 bg-white dark:bg-white/[0.035] border border-black/10 dark:border-white/10"><h4 class="font-black text-sm mb-2">🧩 انواع رایج</h4><ul class="list-disc pr-5 text-xs sm:text-sm">' + list(d.types) + '</ul></section>' +
+                '<section class="rounded-2xl p-4 bg-white dark:bg-white/[0.035] border border-black/10 dark:border-white/10"><h4 class="font-black text-sm mb-2">🔎 نکات انتخاب قطعه</h4><p class="text-xs sm:text-sm leading-8">' + d.selection + '</p></section>' +
+                '<section class="rounded-2xl p-4 bg-[#FF9500]/10 border border-[#FF9500]/25"><h4 class="font-black text-sm mb-2 text-[#C93400] dark:text-[#FF9F0A]">نکته مهم</h4><p class="text-xs sm:text-sm leading-8">' + d.caution + '</p></section>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><button type="button" id="partDetailBackBottom" class="py-3 rounded-xl bg-[#F2F2F7] dark:bg-white/10 text-xs font-extrabold">بازگشت به فهرست</button><button type="button" id="partDetailCalc" class="py-3 rounded-xl bg-[#007AFF] text-white text-xs font-extrabold">محاسبه‌گر مرتبط ←</button></div></div>';
+            const back = () => stepBackOneStage();
+            document.getElementById('partDetailBack')?.addEventListener('click', back);
+            document.getElementById('partDetailBackBottom')?.addEventListener('click', back);
+            document.getElementById('partDetailCalc')?.addEventListener('click', () => openFormulaModal(part.calcId));
+        }
 
+        function renderPartsCategory(container, forceList = false) {
+            if (activePartDetailId && !forceList) {
+                const selected = PARTS_LIST.find(p => p.id === activePartDetailId);
+                if (selected) return renderPartDetail(container, selected);
+            }
+            container.innerHTML =
+                '<div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-black/10 dark:border-white/10"><div><h3 class="text-base sm:text-lg font-black">دانشنامه جامع قطعات الکترونیکی</h3><p class="text-xs text-[#636366] dark:text-[#AEAEB2]">معرفی، عملکرد، کاربردها، انواع و نکات انتخاب ' + PARTS_LIST.length + ' قطعه و خانواده قطعات</p></div><span class="text-xs font-mono font-bold px-3 py-1.5 rounded-full bg-[#007AFF]/10 text-[#007AFF]">' + PARTS_LIST.length + ' مدخل</span></div>' +
+                '<div class="pt-3 space-y-2"><input id="partsSearchInput" type="search" placeholder="جست‌وجوی نام قطعه، نماد یا کاربرد..." class="w-full px-4 py-3 rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] border border-black/10 dark:border-white/10 text-sm outline-none focus:border-[#007AFF]" value="' + partSearchQuery.replace(/"/g,'&quot;') + '" /><div class="flex flex-wrap gap-1.5">' +
+                '<button type="button" data-pkind="all" class="pkind-btn px-3 py-1.5 rounded-full text-xs font-extrabold ' + (partKindFilter === 'all' ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] dark:bg-[#2C2C2E]') + '">همه</button>' +
+                '<button type="button" data-pkind="Active" class="pkind-btn px-3 py-1.5 rounded-full text-xs font-extrabold ' + (partKindFilter === 'Active' ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] dark:bg-[#2C2C2E]') + '">فعال</button>' +
+                '<button type="button" data-pkind="Passive" class="pkind-btn px-3 py-1.5 rounded-full text-xs font-extrabold ' + (partKindFilter === 'Passive' ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] dark:bg-[#2C2C2E]') + '">غیرفعال</button>' +
+                '<button type="button" data-pkind="Electromechanical" class="pkind-btn px-3 py-1.5 rounded-full text-xs font-extrabold ' + (partKindFilter === 'Electromechanical' ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] dark:bg-[#2C2C2E]') + '">الکترومکانیک</button></div></div>' +
+                '<div id="partsCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 pt-3"></div>';
             const grid = document.getElementById('partsCardsGrid');
-            const filtered = PARTS_LIST.filter((p) => partKindFilter === 'all' || p.kind === partKindFilter);
-
-            grid.innerHTML = filtered.map((c) => {
-                const badgeCls = c.kind === 'Active'
-                    ? 'bg-[#34C759]/12 text-[#248A3D] dark:text-[#30D158]'
-                    : c.kind === 'Passive'
-                    ? 'bg-[#007AFF]/12 text-[#007AFF] dark:text-[#409CFF]'
-                    : 'bg-[#FF9500]/12 text-[#C93400] dark:text-[#FF9F0A]';
-                const badgeTxt = c.kind === 'Active' ? 'فعال (Active)' : c.kind === 'Passive' ? 'غیرفعال (Passive)' : 'الکترومکانیک';
-
-                return `
-                    <div class="rounded-3xl bg-[#F2F2F7] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 p-4 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${badgeCls}">${badgeTxt}</span>
-                                <span class="text-xs font-mono font-black px-2.5 py-0.5 rounded-lg bg-white dark:bg-[#2C2C2E] ltr-num">${c.sym}</span>
-                            </div>
-                            <h4 class="text-sm font-black">${c.fa}</h4>
-                            <p class="text-[11px] font-mono text-[#8E8E93] ltr-num">${c.en}</p>
-                            <p class="text-xs text-[#636366] dark:text-[#AEAEB2] mt-2"><strong>انواع:</strong> ${c.types}</p>
-                            <p class="text-xs text-[#636366] dark:text-[#AEAEB2] mt-1 leading-relaxed">${c.app}</p>
-                        </div>
-                        <button type="button" data-jump-f="${c.calcId}" class="jump-f-btn mt-3 w-full py-2 rounded-xl bg-[#007AFF]/12 hover:bg-[#007AFF] text-[#007AFF] hover:text-white dark:text-[#409CFF] dark:hover:text-white text-xs font-extrabold transition-colors">
-                            ${c.btn} ←
-                        </button>
-                    </div>
-                `;
+            const normalize = s => String(s || '').toLowerCase().replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').replace(/[\u200c\s]+/g,' ').trim();
+            const q = normalize(partSearchQuery);
+            const filtered = PARTS_LIST.filter(p => (partKindFilter === 'all' || p.kind === partKindFilter) && (!q || normalize([p.fa,p.en,p.sym,p.types,p.app,PART_DETAILS[p.id].intro,PART_DETAILS[p.id].applications.join(' ')].join(' ')).includes(q)));
+            if (!filtered.length) grid.innerHTML = '<div class="col-span-full p-5 rounded-2xl bg-[#F2F2F7] dark:bg-white/5 text-center text-sm text-[#8E8E93]">قطعه‌ای با این مشخصات پیدا نشد.</div>';
+            else grid.innerHTML = filtered.map(p => {
+                const cls = p.kind === 'Active' ? 'bg-[#34C759]/12 text-[#248A3D] dark:text-[#30D158]' : p.kind === 'Passive' ? 'bg-[#007AFF]/12 text-[#007AFF] dark:text-[#409CFF]' : 'bg-[#FF9500]/12 text-[#C93400] dark:text-[#FF9F0A]';
+                const kind = p.kind === 'Active' ? 'فعال' : p.kind === 'Passive' ? 'غیرفعال' : 'الکترومکانیک';
+                return '<article class="rounded-3xl bg-[#F2F2F7] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 p-4 flex flex-col justify-between min-h-[190px]"><div><div class="flex items-center justify-between gap-2 mb-2"><span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ' + cls + '">' + kind + '</span><span class="text-xs font-mono font-black px-2.5 py-1 rounded-lg bg-white dark:bg-[#2C2C2E]">' + p.sym + '</span></div><h4 class="text-sm font-black">' + p.fa + '</h4><p class="text-[11px] font-mono text-[#8E8E93] mt-1">' + p.en + '</p><p class="text-xs text-[#636366] dark:text-[#AEAEB2] mt-2 leading-6">' + p.app + '</p></div><button type="button" data-part-detail="' + p.id + '" class="mt-3 w-full py-2.5 rounded-xl bg-[#007AFF] text-white text-xs font-extrabold">مشاهده توضیحات و عملکرد ←</button></article>';
             }).join('');
-
-            container.querySelectorAll('.pkind-btn').forEach((b) => {
-                b.addEventListener('click', () => {
-                    partKindFilter = b.dataset.pkind;
-                    renderPartsCategory(container);
-                });
+            document.getElementById('partsSearchInput')?.addEventListener('input', e => {
+                const pos = e.target.selectionStart;
+                partSearchQuery = e.target.value;
+                renderPartsCategory(container);
+                const next = document.getElementById('partsSearchInput');
+                if (next) { next.focus(); next.setSelectionRange(pos,pos); }
             });
-
-            container.querySelectorAll('.jump-f-btn').forEach((b) => {
-                b.addEventListener('click', () => openFormulaModal(b.dataset.jumpF));
-            });
+            container.querySelectorAll('.pkind-btn').forEach(b => b.addEventListener('click', () => { partKindFilter = b.dataset.pkind; renderPartsCategory(container); }));
+            container.querySelectorAll('[data-part-detail]').forEach(b => b.addEventListener('click', () => {
+                const id = b.dataset.partDetail;
+                if (!PART_DETAILS[id]) return;
+                activePartDetailId = id;
+                if (!isApplyingHistoryStep) pushNavStage({stage:'part-detail',hub:'elec',cat:'el-parts',formulaId:null,partId:id}, '#part_' + id);
+                renderPartsCategory(container);
+                container.scrollIntoView({behavior:'smooth',block:'start'});
+            }));
         }
 
         /* =====================================================================
@@ -2672,6 +2720,7 @@
 
         function selectCategory(hubKey, catId, pushHist = true) {
             if (!HUB_CATEGORIES[hubKey]) return;
+            if (!(isApplyingHistoryStep && hubKey === 'elec' && catId === 'el-parts')) activePartDetailId = null;
             hideFormulaModalVisual();
             APP_STATE.view = 'hub';
             APP_STATE.hub = hubKey;
@@ -2691,6 +2740,7 @@
 
         function syncUiFromNavFrame(frame) {
             const safe = frame || { stage: 'home', hub: null, cat: null, formulaId: null };
+            activePartDetailId = safe.stage === 'part-detail' ? (safe.partId || null) : null;
             if (safe.stage === 'home' || !safe.hub) {
                 hideFormulaModalVisual();
                 APP_STATE.view = 'home';
