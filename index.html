@@ -1354,6 +1354,7 @@
             function solveNow() {
                 const known = {};
                 const blanks = [];
+                const invalid = [];
 
                 item.vars.forEach((v) => {
                     const box = document.getElementById(`fbox_${v.id}`);
@@ -1365,14 +1366,19 @@
                     if (raw === '') blanks.push(v);
                     else {
                         const parsed = Number(raw);
-                        const converted = toSI(v, parsed);
+                        const converted = Number.isFinite(parsed) ? toSI(v, parsed) : NaN;
                         if (Number.isFinite(parsed) && Number.isFinite(converted)) known[v.id] = converted;
-                        else blanks.push(v);
+                        else invalid.push(v);
                     }
                 });
 
                 const panel = document.getElementById('fResultPanel');
                 if (!panel) return;
+
+                if (invalid.length) {
+                    panel.innerHTML = `<div class="p-3.5 rounded-2xl bg-[#FF3B30]/12 border border-[#FF3B30]/30 text-xs font-bold text-[#FF3B30] text-center">مقدار واردشده برای «${invalid.map(v => v.label).join('، ')}» معتبر نیست؛ ورودی را اصلاح کنید.</div>`;
+                    return;
+                }
 
                 if (blanks.length === 0) {
                     panel.innerHTML = `<div class="p-3.5 rounded-2xl bg-[#FF9500]/12 border border-[#FF9500]/30 text-xs font-bold text-[#C93400] dark:text-[#FF9F0A] text-center">همه فیلدها پر هستند؛ فیلد مجهول را خالی (✕) بگذارید.</div>`;
@@ -2360,15 +2366,30 @@
 
             function paintUnitCards() {
                 const curQ = QUANTITIES_20[uQtyKey];
-                const parsed = parseFloat(document.getElementById('uValInp')?.value);
-                uValNum = Number.isNaN(parsed) ? 0 : parsed;
-                const keys = Object.keys(curQ.units);
+                const raw = document.getElementById('uValInp')?.value ?? '';
+                const parsed = raw.trim() === '' ? NaN : Number(raw);
                 const grid = document.getElementById('uCardsGrid');
                 if (!grid) return;
+                if (!Number.isFinite(parsed)) {
+                    grid.innerHTML = '<div class="col-span-full p-4 rounded-2xl bg-[#FF9500]/10 border border-[#FF9500]/25 text-xs font-bold text-[#C93400] dark:text-[#FF9F0A] text-center">یک مقدار عددی معتبر وارد کنید.</div>';
+                    return;
+                }
+                const belowAbsoluteZero = curQ.temp && (
+                    (uFromKey === 'C' && parsed < -273.15) ||
+                    (uFromKey === 'F' && parsed < -459.67) ||
+                    (uFromKey === 'K' && parsed < 0) ||
+                    (uFromKey === 'R' && parsed < 0)
+                );
+                if (belowAbsoluteZero) {
+                    grid.innerHTML = '<div class="col-span-full p-4 rounded-2xl bg-[#FF3B30]/10 border border-[#FF3B30]/25 text-xs font-bold text-[#FF3B30] text-center">دما نمی‌تواند پایین‌تر از صفر مطلق باشد.</div>';
+                    return;
+                }
+                uValNum = parsed;
+                const keys = Object.keys(curQ.units);
 
                 grid.innerHTML = keys.map((toK) => {
                     const res = curQ.temp ? curQ.convert(uValNum, uFromKey, toK) : (uValNum * curQ.units[uFromKey][1]) / curQ.units[toK][1];
-                    const txt = fmtNum(res);
+                    const txt = Number.isFinite(res) ? fmtNum(res) : '---';
                     const isSrc = toK === uFromKey;
                     return `
                         <button type="button" data-copy-u="${txt}" class="ucopy-btn flex items-center justify-between gap-2 p-3 rounded-2xl border text-right transition-all ${isSrc ? 'bg-[#007AFF]/12 border-[#007AFF]' : 'bg-[#F2F2F7] dark:bg-white/[0.04] border-black/5 dark:border-white/10 hover:border-[#007AFF]'}">
@@ -2704,6 +2725,7 @@
             if (clearBtn) clearBtn.classList.toggle('hidden', !q);
 
             if (!q) {
+                document.getElementById('noResultsBox')?.classList.add('hidden');
                 renderHubView();
                 return;
             }
@@ -2721,20 +2743,32 @@
                 return;
             }
 
+            const decoderTools = [
+                'مقاومت رنگی ۴ نواره ۵ نواره ۶ نواره', 'مقاومت رنگی معکوس تبدیل مقدار به رنگ',
+                'مقاومت smd eia-96', 'کدخوان خازن ظرفیت نانو پیکوفاراد',
+                'کدخوان سلف اندوکتانس میکروهانری', 'دیود زنر ولتاژ شکست'
+            ];
             const decoderTerms = ['مقاومت رنگی','مقاومت رنگ','کدخوان','smd','eia','خازن','سلف','دیود','زنر'];
-            if (q.length >= 2 && decoderTerms.some(term => has(term) || normalize(term).includes(compactQ))) {
+            if (q.length >= 2 && (decoderTools.some(has) || decoderTerms.some(term => has(term) || normalize(term).includes(compactQ)))) {
                 selectCategory('elec', 'el-decode', true);
                 return;
             }
 
+            const simulatorTools = [
+                'کلید مقاومت led روشنایی جریان', 'مقسم ولتاژ دو مقاومت', 'شارژ دشارژ خازن rc ثابت زمانی',
+                'محافظ زنر ولتاژ شکست تنظیم ولتاژ'
+            ];
             const simulatorTerms = ['شبیه ساز','مدار','نقشه مدار','کلید','led','شارژ','دشارژ','rc'];
-            if (q.length >= 2 && simulatorTerms.some(term => has(term) || normalize(term).includes(compactQ))) {
+            if (q.length >= 2 && (simulatorTools.some(has) || simulatorTerms.some(term => has(term) || normalize(term).includes(compactQ)))) {
                 selectCategory('elec', 'el-sim', true);
                 return;
             }
 
-            if (Object.values(QUANTITIES_20).some(item => has(item.name)) ||
-                ['واحد','تبدیل واحد','کمیت','مبدل'].some(term => has(term) || normalize(term).includes(compactQ))) {
+            const quantityHit = Object.values(QUANTITIES_20).some(item =>
+                has(item.name) || Object.entries(item.units).some(([key, unit]) => has(`${key} ${unit[0]}`))
+            );
+            if (q.length >= 2 && (quantityHit ||
+                ['واحد','تبدیل واحد','کمیت','مبدل'].some(term => has(term) || normalize(term).includes(compactQ)))) {
                 selectCategory('units', 'u-all', true);
                 return;
             }
